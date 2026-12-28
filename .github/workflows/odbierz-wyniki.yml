@@ -1,113 +1,453 @@
-name: Odbierz wyniki badania
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-on:
-  repository_dispatch:
-    types: [nowy-wynik]
+  <title>Badanie współczesnego przywództwa</title>
 
-permissions:
-  contents: write
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f2f5f9;
+      color: #243247;
+      text-align: center;
+      padding: 40px 20px;
+    }
 
-concurrency:
-  group: zapis-wynikow
-  cancel-in-progress: false
+    .panel {
+      background: white;
+      max-width: 650px;
+      margin: 40px auto;
+      padding: 35px;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px #00000012;
+    }
 
-jobs:
-  zapisz-wynik:
-    runs-on: ubuntu-latest
+    button {
+      background: #087b83;
+      color: white;
+      border: none;
+      padding: 16px 30px;
+      font-size: 17px;
+      border-radius: 8px;
+      cursor: pointer;
+      margin: 10px;
+    }
 
-    steps:
-      - name: Pobierz repozytorium
-        uses: actions/checkout@v4
+    button:hover {
+      background: #05636a;
+    }
 
-      - name: Zapisz indywidualny wynik
-        env:
-          SESSION_ID: ${{ github.event.client_payload.sessionId }}
-          SOC: ${{ github.event.client_payload.soc }}
-          PCQ: ${{ github.event.client_payload.pcq }}
-          OLBI: ${{ github.event.client_payload.olbi }}
-        run: |
-          python3 - <<'PY'
-          import json
-          import os
-          import re
-          from pathlib import Path
-          from datetime import datetime, timedelta, timezone
+    .wynik {
+      background: #eef7f7;
+      padding: 20px;
+      margin: 15px 0;
+      border-radius: 8px;
+      font-size: 22px;
+    }
 
-          # Identyfikator sesji
-          session_id = os.environ["SESSION_ID"].strip()
+    .komunikat {
+      color: #526174;
+      line-height: 1.6;
+    }
 
-          # Sprawdzenie identyfikatora sesji
-          if not re.fullmatch(
-              r"[0-9a-fA-F]{8}(-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}",
-              session_id
-          ):
-              raise ValueError(
-                  "Nieprawidłowy identyfikator sesji"
-              )
+    .ostrzezenie {
+      background: #fff4dc;
+      border: 1px solid #e8c878;
+      padding: 16px;
+      border-radius: 8px;
+      margin: 20px 0;
+      line-height: 1.6;
+    }
 
-          # Aktualna data i godzina UTC
-          teraz = datetime.now(timezone.utc)
+    [hidden] {
+      display: none !important;
+    }
+  </style>
+</head>
 
-          # Wyniki z Power Automate
-          wynik = {
-              "soc": int(os.environ["SOC"]),
-              "pcq": int(os.environ["PCQ"]),
-              "olbi": float(os.environ["OLBI"]),
-              "createdAt": teraz.isoformat(),
-              "expiresAt": (
-                  teraz + timedelta(minutes=10)
-              ).isoformat()
-          }
+<body>
 
-          # Sprawdzenie zakresów wyników
-          if not 29 <= wynik["soc"] <= 203:
-              raise ValueError("Nieprawidłowy wynik SOC")
+  <main class="panel">
 
-          if not 24 <= wynik["pcq"] <= 144:
-              raise ValueError("Nieprawidłowy wynik PCQ")
+    <h1>Badanie współczesnego przywództwa</h1>
 
-          if not 1 <= wynik["olbi"] <= 4:
-              raise ValueError("Nieprawidłowy wynik OLBI")
+    <section id="start">
 
-          # Folder wyników
-          folder = Path("wyniki")
-          folder.mkdir(exist_ok=True)
+      <p>
+        Zapraszamy do udziału w badaniu dotyczącym
+        poczucia koherencji, kapitału psychologicznego
+        oraz wypalenia zawodowego.
+      </p>
 
-          # Indywidualna nazwa pliku
-          plik = folder / f"{session_id}.json"
+      <p>
+        Wypełnienie kwestionariusza zajmuje około
+        16–20 minut.
+      </p>
 
-          # Zabezpieczenie przed nadpisaniem
-          if plik.exists():
-              raise ValueError(
-                  "Wynik tej sesji już istnieje"
-              )
+      <p>
+        Po zakończeniu badania będzie można sprawdzić
+        swój indywidualny wynik.
+      </p>
 
-          # Zapis pliku JSON
-          with plik.open("w", encoding="utf-8") as f:
-              json.dump(
-                  wynik,
-                  f,
-                  ensure_ascii=False,
-                  indent=2
-              )
+      <button type="button" onclick="rozpocznijBadanie()">
+        Rozpocznij badanie
+      </button>
 
-          print(
-              f"Zapisano wynik sesji {session_id}"
-          )
+    </section>
 
-          print(
-              f"Wynik wygasa: {wynik['expiresAt']}"
-          )
-          PY
+    <section id="oczekiwanie" hidden>
 
-      - name: Zatwierdź zapis w GitHub
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      <h2>Oczekiwanie na wynik</h2>
 
-          git add wyniki/
+      <p class="komunikat">
+        Ankieta została otwarta w nowej karcie.
+        Wypełnij ją i kliknij „Prześlij”.
+      </p>
 
-          git diff --cached --quiet || {
-            git commit -m "Zapis indywidualnego wyniku"
-            git push
-          }
+      <div class="ostrzezenie">
+        <strong>Ważna informacja</strong>
+        <br><br>
+
+        Po zakończeniu ankiety wróć na tę stronę.
+
+        <br><br>
+
+        Przygotowanie indywidualnego wyniku
+        zajmuje zazwyczaj około <strong>1–2 minut</strong>.
+
+        <br><br>
+
+        Strona automatycznie sprawdza dostępność wyniku
+        co 5 sekund. Nie musisz jej odświeżać.
+
+        <br><br>
+
+        <strong>
+          Po wyświetleniu wynik będzie dostępny
+          przez 5 minut.
+        </strong>
+      </div>
+
+      <p id="status" class="komunikat">
+        Oczekiwanie na przetworzenie odpowiedzi...
+      </p>
+
+    </section>
+
+    <section id="raport" hidden>
+
+      <h2>Twój indywidualny wynik badania</h2>
+
+      <div class="wynik">
+        SOC-29:
+        <strong id="soc"></strong>
+      </div>
+
+      <div class="wynik">
+        PCQ-24:
+        <strong id="pcq"></strong>
+      </div>
+
+      <div class="wynik">
+        OLBI:
+        <strong id="olbi"></strong>
+      </div>
+
+      <p class="komunikat">
+        Wyniki mają charakter informacyjny i opisowy.
+        Nie stanowią diagnozy psychologicznej.
+      </p>
+
+      <p id="czasWyniku" class="komunikat"></p>
+
+    </section>
+
+    <section id="wygaslo" hidden>
+
+      <h2>Wynik nie jest już dostępny</h2>
+
+      <p class="komunikat">
+        Upłynął 5-minutowy okres dostępności
+        indywidualnego wyniku badania.
+      </p>
+
+      <p class="komunikat">
+        Wynik nie może zostać ponownie wyświetlony.
+      </p>
+
+    </section>
+
+  </main>
+
+  <script>
+    const STORAGE_KEY = "identyfikatorBadania";
+    const DISPLAY_KEY = "czasPierwszegoWyswietlenia";
+
+    const FORM_ID =
+      "E7eM2UPahUGylzeiCtfJzdeKWhhw0KhCvOeFjjcoUzdUREZLVENNVFZKMjhRWEcyUjJFTzNHNUFISi4u";
+
+    const QUESTION_ID =
+      "r8a66f235eb1544038736d4c6115bb5d1";
+
+    const CZAS_DOSTEPNOSCI = 5 * 60 * 1000;
+
+    let timer = null;
+    let timerWygasania = null;
+    let trwaSprawdzanie = false;
+    let terminWygasniecia = null;
+
+    function pokazSekcje(id) {
+      for (const sekcja of [
+        "start",
+        "oczekiwanie",
+        "raport",
+        "wygaslo"
+      ]) {
+        document.getElementById(sekcja).hidden =
+          sekcja !== id;
+      }
+    }
+
+    function zatrzymajSprawdzanie() {
+      if (timer !== null) {
+        clearInterval(timer);
+        timer = null;
+      }
+    }
+
+    function wygasWynik() {
+      zatrzymajSprawdzanie();
+
+      if (timerWygasania !== null) {
+        clearInterval(timerWygasania);
+        timerWygasania = null;
+      }
+
+      terminWygasniecia = null;
+
+      document.getElementById("soc").textContent = "";
+      document.getElementById("pcq").textContent = "";
+      document.getElementById("olbi").textContent = "";
+      document.getElementById("czasWyniku").textContent = "";
+
+      pokazSekcje("wygaslo");
+    }
+
+    function kontrolujWygasanie() {
+      if (terminWygasniecia === null) return;
+
+      const pozostalo =
+        terminWygasniecia - Date.now();
+
+      if (pozostalo <= 0) {
+        wygasWynik();
+        return;
+      }
+
+      const sekundy = Math.ceil(pozostalo / 1000);
+      const minuty = Math.floor(sekundy / 60);
+      const resztaSekund = sekundy % 60;
+
+      document.getElementById("czasWyniku").textContent =
+        "Pozostały czas dostępności: " +
+        minuty + ":" +
+        String(resztaSekund).padStart(2, "0");
+    }
+
+    function rozpocznijBadanie() {
+      const identyfikator = crypto.randomUUID();
+
+      sessionStorage.setItem(
+        STORAGE_KEY,
+        identyfikator
+      );
+
+      sessionStorage.removeItem(DISPLAY_KEY);
+
+      const formularz =
+        "https://forms.cloud.microsoft/Pages/ResponsePage.aspx";
+
+      const parametry = new URLSearchParams({
+        id: FORM_ID
+      });
+
+      parametry.set(
+        QUESTION_ID,
+        identyfikator
+      );
+
+      const adres =
+        formularz + "?" + parametry.toString();
+
+      const nowaKarta = window.open(
+        adres,
+        "_blank"
+      );
+
+      pokazSekcje("oczekiwanie");
+
+      if (!nowaKarta) {
+        document.getElementById("status").textContent =
+          "Przeglądarka zablokowała otwarcie ankiety. " +
+          "Zezwól na otwieranie nowych kart.";
+      }
+
+      rozpocznijSprawdzanie();
+    }
+
+    async function sprawdzWynik() {
+      if (trwaSprawdzanie) return;
+
+      const identyfikator =
+        sessionStorage.getItem(STORAGE_KEY);
+
+      if (!identyfikator) {
+        document.getElementById("status").textContent =
+          "Nie znaleziono identyfikatora sesji.";
+        return;
+      }
+
+      trwaSprawdzanie = true;
+
+      const adres =
+        "./wyniki/" +
+        encodeURIComponent(identyfikator) +
+        ".json?t=" + Date.now();
+
+      try {
+        const odpowiedz = await fetch(adres, {
+          cache: "no-store"
+        });
+
+        if (odpowiedz.status === 404) {
+          document.getElementById("status").textContent =
+            "Wynik nie jest jeszcze gotowy. " +
+            "Sprawdzamy ponownie automatycznie...";
+          return;
+        }
+
+        if (!odpowiedz.ok) {
+          throw new Error("Błąd pobierania");
+        }
+
+        const wynik = await odpowiedz.json();
+
+        const soc = Number(wynik.soc);
+        const pcq = Number(wynik.pcq);
+        const olbi = Number(wynik.olbi);
+
+        if (
+          !Number.isInteger(soc) ||
+          !Number.isInteger(pcq) ||
+          !Number.isFinite(olbi) ||
+          soc < 29 || soc > 203 ||
+          pcq < 24 || pcq > 144 ||
+          olbi < 1 || olbi > 4
+        ) {
+          throw new Error("Nieprawidłowy wynik");
+        }
+
+        /*
+         * Sprawdzamy, czy plik nie przekroczył
+         * maksymalnego czasu przechowywania w GitHub.
+         */
+
+        const terminGitHub = Date.parse(
+          wynik.expiresAt
+        );
+
+        if (
+          !Number.isFinite(terminGitHub) ||
+          Date.now() >= terminGitHub
+        ) {
+          wygasWynik();
+          return;
+        }
+
+        /*
+         * Licznik uruchamiamy dopiero po pierwszym
+         * wyświetleniu wyniku.
+         */
+
+        let czasPierwszegoWyswietlenia = Number(
+          sessionStorage.getItem(DISPLAY_KEY)
+        );
+
+        if (!czasPierwszegoWyswietlenia) {
+          czasPierwszegoWyswietlenia = Date.now();
+
+          sessionStorage.setItem(
+            DISPLAY_KEY,
+            String(czasPierwszegoWyswietlenia)
+          );
+        }
+
+        terminWygasniecia =
+          czasPierwszegoWyswietlenia +
+          CZAS_DOSTEPNOSCI;
+
+        if (Date.now() >= terminWygasniecia) {
+          wygasWynik();
+          return;
+        }
+
+        document.getElementById("soc").textContent = soc;
+        document.getElementById("pcq").textContent = pcq;
+        document.getElementById("olbi").textContent =
+          olbi.toFixed(2);
+
+        pokazSekcje("raport");
+        zatrzymajSprawdzanie();
+
+        kontrolujWygasanie();
+
+        if (timerWygasania !== null) {
+          clearInterval(timerWygasania);
+        }
+
+        timerWygasania = setInterval(
+          kontrolujWygasanie,
+          1000
+        );
+
+      } catch (blad) {
+        document.getElementById("status").textContent =
+          "Nie udało się pobrać wyniku. " +
+          "Spróbujemy ponownie automatycznie.";
+      } finally {
+        trwaSprawdzanie = false;
+      }
+    }
+
+    function rozpocznijSprawdzanie() {
+      sprawdzWynik();
+
+      if (timer !== null) {
+        clearInterval(timer);
+      }
+
+      timer = setInterval(
+        sprawdzWynik,
+        5000
+      );
+    }
+
+    // Przywrócenie sesji po odświeżeniu strony.
+    if (sessionStorage.getItem(STORAGE_KEY)) {
+      pokazSekcje("oczekiwanie");
+      rozpocznijSprawdzanie();
+    }
+
+    // Kontrola czasu po powrocie do karty.
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) {
+        kontrolujWygasanie();
+      }
+    });
+
+  </script>
+
+</body>
+</html>
