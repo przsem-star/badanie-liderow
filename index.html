@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>Badanie współczesnego przywództwa</title>
+  <title>Badanie liderów</title>
 
   <style>
     body {
@@ -71,49 +71,56 @@
 
   <main class="panel">
 
-    <h1>Badanie współczesnego przywództwa</h1>
+    <h1>Badanie liderów</h1>
 
-<section id="start">
+    <section id="start">
 
-  <div style="text-align: left; line-height: 1.7;">
+      <div style="text-align: left; line-height: 1.7;">
 
-    <p>
-      Droga Uczestniczko, Drogi Uczestniku,
-    </p>
+        <p>
+          <strong>Droga Uczestniczko, Drogi Uczestniku,</strong>
+        </p>
 
-    <p>
-      Serdecznie zapraszamy Cię do wypełnienia poniższej ankiety,
-      mającej na celu zbadanie poziomu poczucia koherencji
-      (zrozumiałości, zaradności i sensowności), kapitału
-      psychologicznego HERO (nadziei, poczucia własnej skuteczności,
-      odporności psychicznej i optymizmu) oraz wypalenia zawodowego
-      menedżerek i menedżerów.
-    </p>
+        <p>
+          Serdecznie zapraszamy Cię do wypełnienia poniższej ankiety,
+          mającej na celu zbadanie
+          <strong>poziomu poczucia koherencji</strong>
+          (zrozumiałości, zaradności i sensowności),
+          <strong>kapitału psychologicznego HERO</strong>
+          (nadziei, poczucia własnej skuteczności,
+          odporności psychicznej i optymizmu) oraz
+          <strong>wypalenia zawodowego</strong>
+          menedżerek i menedżerów.
+        </p>
 
-    <p>
-      Badanie realizujemy w ramach pracy dyplomowej Studiów
-      Podyplomowych EMBA w Instytucie Nauk Ekonomicznych
-      Polskiej Akademii Nauk w Warszawie, pod opieką
-      prof. dr hab. Joanny Moczydłowskiej.
-      Członkami zespołu badawczego są
-      dr n. med. Anna Kieszkowska-Grudny,
-      dr inż. Monika Jolanta Gieryń,
-      mgr inż. Renata Lepionka-Michalak
-      oraz mgr inż. Przemysław Semeniuk.
-    </p>
+        <p>
+          Badanie realizujemy w ramach pracy dyplomowej
+          Studiów Podyplomowych
+          <strong>
+            EMBA w Instytucie Nauk Ekonomicznych
+            Polskiej Akademii Nauk
+          </strong>
+          w Warszawie, pod opieką
+          <strong>prof. dr hab. Joanny Moczydłowskiej.</strong>
+          Członkami zespołu badawczego są
+          dr n. med. Anna Kieszkowska-Grudny,
+          dr inż. Monika Jolanta Gieryń,
+          mgr inż. Renata Lepionka-Michalak
+          oraz mgr inż. Przemysław Semeniuk.
+        </p>
 
-  </div>
+      </div>
 
-  <p>
-    Po zakończeniu badania będzie można sprawdzić
-    swój indywidualny wynik.
-  </p>
+      <p>
+        Po zakończeniu badania będzie można sprawdzić
+        swój indywidualny wynik.
+      </p>
 
-  <button type="button" onclick="rozpocznijBadanie()">
-    Rozpocznij badanie
-  </button>
+      <button type="button" onclick="rozpocznijBadanie()">
+        Rozpocznij badanie
+      </button>
 
-</section>
+    </section>
 
     <section id="oczekiwanie" hidden>
 
@@ -367,11 +374,6 @@
           throw new Error("Nieprawidłowy wynik");
         }
 
-        /*
-         * Sprawdzamy, czy plik nie przekroczył
-         * maksymalnego czasu przechowywania w GitHub.
-         */
-
         const terminGitHub = Date.parse(
           wynik.expiresAt
         );
@@ -383,11 +385,6 @@
           wygasWynik();
           return;
         }
-
-        /*
-         * Licznik uruchamiamy dopiero po pierwszym
-         * wyświetleniu wyniku.
-         */
 
         let czasPierwszegoWyswietlenia = Number(
           sessionStorage.getItem(DISPLAY_KEY)
@@ -452,13 +449,11 @@
       );
     }
 
-    // Przywrócenie sesji po odświeżeniu strony.
     if (sessionStorage.getItem(STORAGE_KEY)) {
       pokazSekcje("oczekiwanie");
       rozpocznijSprawdzanie();
     }
 
-    // Kontrola czasu po powrocie do karty.
     document.addEventListener("visibilitychange", () => {
       if (!document.hidden) {
         kontrolujWygasanie();
