@@ -109,25 +109,30 @@
       <div class="ostrzezenie">
         <strong>Ważna informacja</strong>
         <br><br>
-        Po zakończeniu ankiety wróć na tę stronę,
-        aby sprawdzić swój indywidualny wynik.
+
+        Po zakończeniu ankiety wróć na tę stronę.
+
         <br><br>
+
+        Przygotowanie indywidualnego wyniku
+        zajmuje zazwyczaj około <strong>1–2 minut</strong>.
+
+        <br><br>
+
+        Strona automatycznie sprawdza dostępność wyniku
+        co 5 sekund. Nie musisz jej odświeżać.
+
+        <br><br>
+
         <strong>
-          Wynik będzie dostępny przez 5 minut
-          od zakończenia jego przetwarzania.
+          Po wyświetleniu wynik będzie dostępny
+          przez 5 minut.
         </strong>
-        <br><br>
-        Po tym czasie nie będzie można go
-        ponownie wyświetlić.
       </div>
 
       <p id="status" class="komunikat">
         Oczekiwanie na przetworzenie odpowiedzi...
       </p>
-
-      <button type="button" onclick="sprawdzWynik()">
-        Sprawdź wynik
-      </button>
 
     </section>
 
@@ -178,12 +183,15 @@
 
   <script>
     const STORAGE_KEY = "identyfikatorBadania";
+    const DISPLAY_KEY = "czasPierwszegoWyswietlenia";
 
     const FORM_ID =
       "E7eM2UPahUGylzeiCtfJzdeKWhhw0KhCvOeFjjcoUzdUREZLVENNVFZKMjhRWEcyUjJFTzNHNUFISi4u";
 
     const QUESTION_ID =
       "r8a66f235eb1544038736d4c6115bb5d1";
+
+    const CZAS_DOSTEPNOSCI = 5 * 60 * 1000;
 
     let timer = null;
     let timerWygasania = null;
@@ -219,7 +227,6 @@
 
       terminWygasniecia = null;
 
-      // Usuwamy widoczne wartości z dokumentu.
       document.getElementById("soc").textContent = "";
       document.getElementById("pcq").textContent = "";
       document.getElementById("olbi").textContent = "";
@@ -256,6 +263,8 @@
         STORAGE_KEY,
         identyfikator
       );
+
+      sessionStorage.removeItem(DISPLAY_KEY);
 
       const formularz =
         "https://forms.cloud.microsoft/Pages/ResponsePage.aspx";
@@ -315,7 +324,7 @@
         if (odpowiedz.status === 404) {
           document.getElementById("status").textContent =
             "Wynik nie jest jeszcze gotowy. " +
-            "Sprawdzamy ponownie...";
+            "Sprawdzamy ponownie automatycznie...";
           return;
         }
 
@@ -340,26 +349,49 @@
           throw new Error("Nieprawidłowy wynik");
         }
 
-        // Odczyt terminu wygaśnięcia.
-        const expiresAt = wynik.expiresAt;
+        /*
+         * Sprawdzamy, czy plik nie przekroczył
+         * maksymalnego czasu przechowywania w GitHub.
+         */
 
-        if (!expiresAt) {
-          throw new Error("Brak daty wygaśnięcia");
-        }
+        const terminGitHub = Date.parse(
+          wynik.expiresAt
+        );
 
-        const termin = Date.parse(expiresAt);
-
-        if (!Number.isFinite(termin)) {
-          throw new Error("Nieprawidłowa data wygaśnięcia");
-        }
-
-        // Nie pokazujemy wyniku po terminie.
-        if (Date.now() >= termin) {
+        if (
+          !Number.isFinite(terminGitHub) ||
+          Date.now() >= terminGitHub
+        ) {
           wygasWynik();
           return;
         }
 
-        terminWygasniecia = termin;
+        /*
+         * Licznik uruchamiamy dopiero po pierwszym
+         * wyświetleniu wyniku.
+         */
+
+        let czasPierwszegoWyswietlenia = Number(
+          sessionStorage.getItem(DISPLAY_KEY)
+        );
+
+        if (!czasPierwszegoWyswietlenia) {
+          czasPierwszegoWyswietlenia = Date.now();
+
+          sessionStorage.setItem(
+            DISPLAY_KEY,
+            String(czasPierwszegoWyswietlenia)
+          );
+        }
+
+        terminWygasniecia =
+          czasPierwszegoWyswietlenia +
+          CZAS_DOSTEPNOSCI;
+
+        if (Date.now() >= terminWygasniecia) {
+          wygasWynik();
+          return;
+        }
 
         document.getElementById("soc").textContent = soc;
         document.getElementById("pcq").textContent = pcq;
@@ -383,7 +415,7 @@
       } catch (blad) {
         document.getElementById("status").textContent =
           "Nie udało się pobrać wyniku. " +
-          "Spróbujemy ponownie.";
+          "Spróbujemy ponownie automatycznie.";
       } finally {
         trwaSprawdzanie = false;
       }
@@ -408,7 +440,7 @@
       rozpocznijSprawdzanie();
     }
 
-    // Sprawdzamy termin również po powrocie do karty.
+    // Kontrola czasu po powrocie do karty.
     document.addEventListener("visibilitychange", () => {
       if (!document.hidden) {
         kontrolujWygasanie();
