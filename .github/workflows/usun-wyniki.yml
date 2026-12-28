@@ -1,0 +1,66 @@
+name: Usuwanie przeterminowanych wynikow
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: zapis-wynikow
+  cancel-in-progress: false
+
+jobs:
+  usun-wyniki:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Pobierz repozytorium
+        uses: actions/checkout@v4
+
+      - name: Usun przeterminowane wyniki
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          from datetime import datetime, timezone
+
+          folder = Path("wyniki")
+          teraz = datetime.now(timezone.utc)
+
+          if folder.exists():
+              for plik in folder.glob("*.json"):
+                  try:
+                      with plik.open(encoding="utf-8") as f:
+                          wynik = json.load(f)
+
+                      expires_at = wynik.get("expiresAt")
+
+                      if not expires_at:
+                          continue
+
+                      wygasa = datetime.fromisoformat(
+                          expires_at.replace("Z", "+00:00")
+                      )
+
+                      if teraz >= wygasa:
+                          plik.unlink()
+                          print(f"Usunieto: {plik.name}")
+
+                  except (ValueError, TypeError, OSError) as blad:
+                      print(f"Pominieto {plik.name}: {blad}")
+          PY
+
+      - name: Zapisz usuniecie w GitHub
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add -u wyniki/
+
+          git diff --cached --quiet || {
+            git commit -m "Usuniecie przeterminowanych wynikow"
+            git push
+          }
