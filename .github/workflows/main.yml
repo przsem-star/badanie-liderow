@@ -1,0 +1,52 @@
+name: Odbierz wyniki badania
+
+on:
+  repository_dispatch:
+    types: [nowy-wynik]
+
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  zapisz-wynik:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Pobierz repozytorium
+        uses: actions/checkout@v4
+
+      - name: Przygotuj dane testowe
+        env:
+          SOC: ${{ github.event.client_payload.soc || '107' }}
+          PCQ: ${{ github.event.client_payload.pcq || '39' }}
+          OLBI: ${{ github.event.client_payload.olbi || '2.50' }}
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+
+          wynik = {
+              "soc": int(os.environ["SOC"]),
+              "pcq": int(os.environ["PCQ"]),
+              "olbi": float(os.environ["OLBI"])
+          }
+
+          assert 29 <= wynik["soc"] <= 203
+          assert 24 <= wynik["pcq"] <= 144
+          assert 1 <= wynik["olbi"] <= 4
+
+          with open("wynik-test.json", "w", encoding="utf-8") as plik:
+              json.dump(wynik, plik, indent=2)
+          PY
+
+      - name: Zapisz plik w repozytorium
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add wynik-test.json
+          git diff --cached --quiet || (
+            git commit -m "Aktualizacja wyniku testowego"
+            git push
+          )
