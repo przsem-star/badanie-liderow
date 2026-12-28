@@ -300,4 +300,27 @@ function rozpocznijBadanie() {
     link.rel = "noopener";
     link.textContent = "Otwórz ankietę";
 
-    status.appendChild(document.createElement(
+    status.appendChild(document.createElement("br"));
+    status.appendChild(link);
+  }
+
+  sessionStorage.setItem(STORAGE_KEY, sessionId);
+
+  pokazOczekiwanie();
+  rozpocznijSprawdzanie();
+}
+
+document.getElementById("rozpocznij")
+  .addEventListener("click", rozpocznijBadanie);
+
+document.getElementById("sprawdz")
+  .addEventListener("click", sprawdzWynik);
+
+if (sessionStorage.getItem(STORAGE_KEY)) {
+  pokazOczekiwanie();
+  rozpocznijSprawdzanie();
+}
+</script>
+
+</body>
+</html>
