@@ -52,6 +52,15 @@
       line-height: 1.6;
     }
 
+    .ostrzezenie {
+      background: #fff4dc;
+      border: 1px solid #e8c878;
+      padding: 16px;
+      border-radius: 8px;
+      margin: 20px 0;
+      line-height: 1.6;
+    }
+
     [hidden] {
       display: none !important;
     }
@@ -97,10 +106,20 @@
         Wypełnij ją i kliknij „Prześlij”.
       </p>
 
-      <p class="komunikat">
-        Następnie wróć do tej strony.
-        Twój wynik zostanie wyświetlony automatycznie.
-      </p>
+      <div class="ostrzezenie">
+        <strong>Ważna informacja</strong>
+        <br><br>
+        Po zakończeniu ankiety wróć na tę stronę,
+        aby sprawdzić swój indywidualny wynik.
+        <br><br>
+        <strong>
+          Wynik będzie dostępny przez 5 minut
+          od zakończenia jego przetwarzania.
+        </strong>
+        <br><br>
+        Po tym czasie nie będzie można go
+        ponownie wyświetlić.
+      </div>
 
       <p id="status" class="komunikat">
         Oczekiwanie na przetworzenie odpowiedzi...
@@ -136,6 +155,23 @@
         Nie stanowią diagnozy psychologicznej.
       </p>
 
+      <p id="czasWyniku" class="komunikat"></p>
+
+    </section>
+
+    <section id="wygaslo" hidden>
+
+      <h2>Wynik nie jest już dostępny</h2>
+
+      <p class="komunikat">
+        Upłynął 5-minutowy okres dostępności
+        indywidualnego wyniku badania.
+      </p>
+
+      <p class="komunikat">
+        Wynik nie może zostać ponownie wyświetlony.
+      </p>
+
     </section>
 
   </main>
@@ -150,10 +186,70 @@
       "r8a66f235eb1544038736d4c6115bb5d1";
 
     let timer = null;
+    let timerWygasania = null;
     let trwaSprawdzanie = false;
+    let terminWygasniecia = null;
+
+    function pokazSekcje(id) {
+      for (const sekcja of [
+        "start",
+        "oczekiwanie",
+        "raport",
+        "wygaslo"
+      ]) {
+        document.getElementById(sekcja).hidden =
+          sekcja !== id;
+      }
+    }
+
+    function zatrzymajSprawdzanie() {
+      if (timer !== null) {
+        clearInterval(timer);
+        timer = null;
+      }
+    }
+
+    function wygasWynik() {
+      zatrzymajSprawdzanie();
+
+      if (timerWygasania !== null) {
+        clearInterval(timerWygasania);
+        timerWygasania = null;
+      }
+
+      terminWygasniecia = null;
+
+      // Usuwamy widoczne wartości z dokumentu.
+      document.getElementById("soc").textContent = "";
+      document.getElementById("pcq").textContent = "";
+      document.getElementById("olbi").textContent = "";
+      document.getElementById("czasWyniku").textContent = "";
+
+      pokazSekcje("wygaslo");
+    }
+
+    function kontrolujWygasanie() {
+      if (terminWygasniecia === null) return;
+
+      const pozostalo =
+        terminWygasniecia - Date.now();
+
+      if (pozostalo <= 0) {
+        wygasWynik();
+        return;
+      }
+
+      const sekundy = Math.ceil(pozostalo / 1000);
+      const minuty = Math.floor(sekundy / 60);
+      const resztaSekund = sekundy % 60;
+
+      document.getElementById("czasWyniku").textContent =
+        "Pozostały czas dostępności: " +
+        minuty + ":" +
+        String(resztaSekund).padStart(2, "0");
+    }
 
     function rozpocznijBadanie() {
-
       const identyfikator = crypto.randomUUID();
 
       sessionStorage.setItem(
@@ -176,11 +272,12 @@
       const adres =
         formularz + "?" + parametry.toString();
 
-      // Otwieramy Forms w nowej karcie
       const nowaKarta = window.open(
         adres,
         "_blank"
       );
+
+      pokazSekcje("oczekiwanie");
 
       if (!nowaKarta) {
         document.getElementById("status").textContent =
@@ -188,14 +285,10 @@
           "Zezwól na otwieranie nowych kart.";
       }
 
-      document.getElementById("start").hidden = true;
-      document.getElementById("oczekiwanie").hidden = false;
-
       rozpocznijSprawdzanie();
     }
 
     async function sprawdzWynik() {
-
       if (trwaSprawdzanie) return;
 
       const identyfikator =
@@ -215,7 +308,6 @@
         ".json?t=" + Date.now();
 
       try {
-
         const odpowiedz = await fetch(adres, {
           cache: "no-store"
         });
@@ -248,32 +340,56 @@
           throw new Error("Nieprawidłowy wynik");
         }
 
+        // Odczyt terminu wygaśnięcia.
+        const expiresAt = wynik.expiresAt;
+
+        if (!expiresAt) {
+          throw new Error("Brak daty wygaśnięcia");
+        }
+
+        const termin = Date.parse(expiresAt);
+
+        if (!Number.isFinite(termin)) {
+          throw new Error("Nieprawidłowa data wygaśnięcia");
+        }
+
+        // Nie pokazujemy wyniku po terminie.
+        if (Date.now() >= termin) {
+          wygasWynik();
+          return;
+        }
+
+        terminWygasniecia = termin;
+
         document.getElementById("soc").textContent = soc;
         document.getElementById("pcq").textContent = pcq;
         document.getElementById("olbi").textContent =
           olbi.toFixed(2);
 
-        document.getElementById("oczekiwanie").hidden = true;
-        document.getElementById("raport").hidden = false;
+        pokazSekcje("raport");
+        zatrzymajSprawdzanie();
 
-        if (timer !== null) {
-          clearInterval(timer);
-          timer = null;
+        kontrolujWygasanie();
+
+        if (timerWygasania !== null) {
+          clearInterval(timerWygasania);
         }
 
-      } catch (blad) {
+        timerWygasania = setInterval(
+          kontrolujWygasanie,
+          1000
+        );
 
+      } catch (blad) {
         document.getElementById("status").textContent =
           "Nie udało się pobrać wyniku. " +
           "Spróbujemy ponownie.";
-
       } finally {
         trwaSprawdzanie = false;
       }
     }
 
     function rozpocznijSprawdzanie() {
-
       sprawdzWynik();
 
       if (timer !== null) {
@@ -286,14 +402,18 @@
       );
     }
 
-    // Przywrócenie sesji po odświeżeniu strony
+    // Przywrócenie sesji po odświeżeniu strony.
     if (sessionStorage.getItem(STORAGE_KEY)) {
-
-      document.getElementById("start").hidden = true;
-      document.getElementById("oczekiwanie").hidden = false;
-
+      pokazSekcje("oczekiwanie");
       rozpocznijSprawdzanie();
     }
+
+    // Sprawdzamy termin również po powrocie do karty.
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) {
+        kontrolujWygasanie();
+      }
+    });
 
   </script>
 
