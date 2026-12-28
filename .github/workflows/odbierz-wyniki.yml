@@ -4,10 +4,12 @@ on:
   repository_dispatch:
     types: [nowy-wynik]
 
-  workflow_dispatch:
-
 permissions:
   contents: write
+
+concurrency:
+  group: zapis-wynikow
+  cancel-in-progress: false
 
 jobs:
   zapisz-wynik:
@@ -17,36 +19,80 @@ jobs:
       - name: Pobierz repozytorium
         uses: actions/checkout@v4
 
-      - name: Przygotuj dane testowe
+      - name: Zapisz indywidualny wynik
         env:
-          SOC: ${{ github.event.client_payload.soc || '107' }}
-          PCQ: ${{ github.event.client_payload.pcq || '39' }}
-          OLBI: ${{ github.event.client_payload.olbi || '2.50' }}
+          SESSION_ID: ${{ github.event.client_payload.sessionId }}
+          SOC: ${{ github.event.client_payload.soc }}
+          PCQ: ${{ github.event.client_payload.pcq }}
+          OLBI: ${{ github.event.client_payload.olbi }}
         run: |
           python3 - <<'PY'
           import json
           import os
+          import re
+          from pathlib import Path
 
+          session_id = os.environ["SESSION_ID"].strip()
+
+          # Sprawdzenie identyfikatora sesji
+          if not re.fullmatch(
+              r"[0-9a-fA-F]{8}(-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}",
+              session_id
+          ):
+              raise ValueError(
+                  "Nieprawidłowy identyfikator sesji"
+              )
+
+          # Odczyt wyników z Power Automate
           wynik = {
               "soc": int(os.environ["SOC"]),
               "pcq": int(os.environ["PCQ"]),
               "olbi": float(os.environ["OLBI"])
           }
 
-          assert 29 <= wynik["soc"] <= 203
-          assert 24 <= wynik["pcq"] <= 144
-          assert 1 <= wynik["olbi"] <= 4
+          # Sprawdzenie zakresów
+          if not 29 <= wynik["soc"] <= 203:
+              raise ValueError("Nieprawidłowy wynik SOC")
 
-          with open("wynik-test.json", "w", encoding="utf-8") as plik:
-              json.dump(wynik, plik, indent=2)
+          if not 24 <= wynik["pcq"] <= 144:
+              raise ValueError("Nieprawidłowy wynik PCQ")
+
+          if not 1 <= wynik["olbi"] <= 4:
+              raise ValueError("Nieprawidłowy wynik OLBI")
+
+          # Folder indywidualnych wyników
+          folder = Path("wyniki")
+          folder.mkdir(exist_ok=True)
+
+          # Nazwa pliku odpowiada identyfikatorowi sesji
+          plik = folder / f"{session_id}.json"
+
+          # Nie nadpisujemy wcześniejszych wyników
+          if plik.exists():
+              raise ValueError(
+                  "Wynik tej sesji już istnieje"
+              )
+
+          # Zapis wyniku
+          with plik.open("w", encoding="utf-8") as f:
+              json.dump(
+                  wynik,
+                  f,
+                  ensure_ascii=False,
+                  indent=2
+              )
+
+          print("Zapisano indywidualny wynik")
           PY
 
-      - name: Zapisz plik w repozytorium
+      - name: Zatwierdź zapis w GitHub
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add wynik-test.json
-          git diff --cached --quiet || (
-            git commit -m "Aktualizacja wyniku testowego"
+
+          git add wyniki/
+
+          git diff --cached --quiet || {
+            git commit -m "Zapis indywidualnego wyniku"
             git push
-          )
+          }
