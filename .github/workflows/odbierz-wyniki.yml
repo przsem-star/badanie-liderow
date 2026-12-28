@@ -44,11 +44,17 @@ jobs:
               )
 
           # Odczyt wyników z Power Automate
-          wynik = {
-              "soc": int(os.environ["SOC"]),
-              "pcq": int(os.environ["PCQ"]),
-              "olbi": float(os.environ["OLBI"])
-          }
+         from datetime import datetime, timedelta, timezone
+
+teraz = datetime.now(timezone.utc)
+
+wynik = {
+    "soc": int(os.environ["SOC"]),
+    "pcq": int(os.environ["PCQ"]),
+    "olbi": float(os.environ["OLBI"]),
+    "createdAt": teraz.isoformat(),
+    "expiresAt": (teraz + timedelta(minutes=5)).isoformat()
+}
 
           # Sprawdzenie zakresów
           if not 29 <= wynik["soc"] <= 203:
