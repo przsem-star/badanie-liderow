@@ -55,7 +55,7 @@ jobs:
               "olbi": float(os.environ["OLBI"]),
               "createdAt": teraz.isoformat(),
               "expiresAt": (
-                  teraz + timedelta(minutes=5)
+                  teraz + timedelta(minutes=10)
               ).isoformat()
           }
 
