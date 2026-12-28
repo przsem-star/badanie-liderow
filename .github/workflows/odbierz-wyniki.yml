@@ -31,7 +31,9 @@ jobs:
           import os
           import re
           from pathlib import Path
+          from datetime import datetime, timedelta, timezone
 
+          # Identyfikator sesji
           session_id = os.environ["SESSION_ID"].strip()
 
           # Sprawdzenie identyfikatora sesji
@@ -43,20 +45,21 @@ jobs:
                   "Nieprawidłowy identyfikator sesji"
               )
 
-          # Odczyt wyników z Power Automate
-         from datetime import datetime, timedelta, timezone
+          # Aktualna data i godzina UTC
+          teraz = datetime.now(timezone.utc)
 
-teraz = datetime.now(timezone.utc)
+          # Wyniki z Power Automate
+          wynik = {
+              "soc": int(os.environ["SOC"]),
+              "pcq": int(os.environ["PCQ"]),
+              "olbi": float(os.environ["OLBI"]),
+              "createdAt": teraz.isoformat(),
+              "expiresAt": (
+                  teraz + timedelta(minutes=5)
+              ).isoformat()
+          }
 
-wynik = {
-    "soc": int(os.environ["SOC"]),
-    "pcq": int(os.environ["PCQ"]),
-    "olbi": float(os.environ["OLBI"]),
-    "createdAt": teraz.isoformat(),
-    "expiresAt": (teraz + timedelta(minutes=5)).isoformat()
-}
-
-          # Sprawdzenie zakresów
+          # Sprawdzenie zakresów wyników
           if not 29 <= wynik["soc"] <= 203:
               raise ValueError("Nieprawidłowy wynik SOC")
 
@@ -66,20 +69,20 @@ wynik = {
           if not 1 <= wynik["olbi"] <= 4:
               raise ValueError("Nieprawidłowy wynik OLBI")
 
-          # Folder indywidualnych wyników
+          # Folder wyników
           folder = Path("wyniki")
           folder.mkdir(exist_ok=True)
 
-          # Nazwa pliku odpowiada identyfikatorowi sesji
+          # Indywidualna nazwa pliku
           plik = folder / f"{session_id}.json"
 
-          # Nie nadpisujemy wcześniejszych wyników
+          # Zabezpieczenie przed nadpisaniem
           if plik.exists():
               raise ValueError(
                   "Wynik tej sesji już istnieje"
               )
 
-          # Zapis wyniku
+          # Zapis pliku JSON
           with plik.open("w", encoding="utf-8") as f:
               json.dump(
                   wynik,
@@ -88,7 +91,13 @@ wynik = {
                   indent=2
               )
 
-          print("Zapisano indywidualny wynik")
+          print(
+              f"Zapisano wynik sesji {session_id}"
+          )
+
+          print(
+              f"Wynik wygasa: {wynik['expiresAt']}"
+          )
           PY
 
       - name: Zatwierdź zapis w GitHub
