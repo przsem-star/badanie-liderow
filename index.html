@@ -1,42 +1,70 @@
 <!DOCTYPE html>
 <html lang="pl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Badanie współczesnego przywództwa</title>
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      background: #f2f5f9;
-      color: #243247;
-      text-align: center;
-      padding: 40px 20px;
-    }
-    .panel {
-      background: white;
-      max-width: 650px;
-      margin: 40px auto;
-      padding: 35px;
-      border-radius: 12px;
-      box-shadow: 0 4px 20px #00000012;
-    }
-    button {
-      background: #087b83;
-      color: white;
-      border: none;
-      padding: 16px 30px;
-      font-size: 17px;
-      border-radius: 8px;
-      cursor: pointer;
-    }
-    button:hover {
-      background: #05636a;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Badanie współczesnego przywództwa</title>
+
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #f2f5f9;
+    color: #243247;
+    text-align: center;
+    padding: 30px 15px;
+  }
+
+  .panel {
+    background: white;
+    max-width: 650px;
+    margin: 30px auto;
+    padding: 35px 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px #00000012;
+  }
+
+  button {
+    background: #087b83;
+    color: white;
+    border: none;
+    padding: 15px 25px;
+    font-size: 17px;
+    border-radius: 8px;
+    cursor: pointer;
+    margin: 10px;
+  }
+
+  button:hover {
+    background: #05636a;
+  }
+
+  .wynik {
+    background: #eef7f7;
+    padding: 20px;
+    margin: 15px 0;
+    border-radius: 8px;
+    font-size: 22px;
+  }
+
+  .komunikat {
+    color: #526174;
+    line-height: 1.6;
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+</style>
 </head>
+
 <body>
-  <main class="panel">
-    <h1>Badanie współczesnego przywództwa</h1>
+
+<main class="panel">
+
+  <h1>Badanie współczesnego przywództwa</h1>
+
+  <section id="start">
 
     <p>
       Zapraszamy do udziału w badaniu dotyczącym
@@ -45,38 +73,231 @@
     </p>
 
     <p>
-      Wypełnienie kwestionariusza zajmuje około 16–20 minut.
+      Wypełnienie kwestionariusza zajmuje około
+      16–20 minut.
     </p>
 
     <p>
-      Po zakończeniu badania będzie można sprawdzić
+      Po zakończeniu ankiety otrzymasz
       swój indywidualny wynik.
     </p>
 
-    <button type="button" onclick="rozpocznijBadanie()">
+    <button type="button" id="rozpocznij">
       Rozpocznij badanie
     </button>
-  </main>
 
-  <script>
-    function rozpocznijBadanie() {
-      const identyfikator = crypto.randomUUID();
+  </section>
 
-      sessionStorage.setItem(
-        "identyfikatorBadania",
-        identyfikator
-      );
+  <section id="oczekiwanie" hidden>
 
-      const formularz =
-        "https://forms.cloud.microsoft/Pages/ResponsePage.aspx";
+    <h2>Twoje badanie zostało rozpoczęte</h2>
 
-      const parametry = new URLSearchParams({
-        id: "E7eM2UPahUGylzeiCtfJzdeKWhhw0KhCvOeFjjcoUzdUREZLVENNVFZKMjhRWEcyUjJFTzNHNUFISi4u",
-        r8a66f235eb1544038736d4c6115bb5d1: identyfikator
-      });
+    <p class="komunikat">
+      Ankieta została otwarta w osobnej karcie.
+      Wypełnij ją i kliknij „Prześlij”.
+    </p>
 
-      window.location.href = formularz + "?" + parametry.toString();
+    <p class="komunikat">
+      Pozostaw tę stronę otwartą.
+      Po zakończeniu ankiety wróć tutaj.
+    </p>
+
+    <p id="status" class="komunikat" aria-live="polite">
+      Oczekiwanie na wynik...
+    </p>
+
+    <button type="button" id="sprawdz">
+      Sprawdź wynik
+    </button>
+
+  </section>
+
+  <section id="raport" hidden>
+
+    <h2>Twój indywidualny wynik</h2>
+
+    <div class="wynik">
+      SOC-29:
+      <strong id="soc"></strong>
+    </div>
+
+    <div class="wynik">
+      PCQ-24:
+      <strong id="pcq"></strong>
+    </div>
+
+    <div class="wynik">
+      OLBI:
+      <strong id="olbi"></strong>
+    </div>
+
+    <p class="komunikat">
+      Wyniki mają charakter informacyjny i opisowy.
+      Nie stanowią diagnozy psychologicznej.
+    </p>
+
+  </section>
+
+</main>
+
+<script>
+const FORM_ID =
+  "E7eM2UPahUGylzeiCtfJzdeKWhhw0KhCvOeFjjcoUzdUREZLVENNVFZKMjhRWEcyUjJFTzNHNUFISi4u";
+
+const QUESTION_ID =
+  "r8a66f235eb1544038736d4c6115bb5d1";
+
+const STORAGE_KEY = "identyfikatorBadania";
+
+const start = document.getElementById("start");
+const oczekiwanie = document.getElementById("oczekiwanie");
+const raport = document.getElementById("raport");
+const status = document.getElementById("status");
+
+let timer = null;
+let trwaSprawdzanie = false;
+let liczbaProb = 0;
+
+const MAKS_PROB = 240;
+const ODSTEP = 5000;
+
+function pokazOczekiwanie() {
+  start.hidden = true;
+  oczekiwanie.hidden = false;
+}
+
+function pokazRaport(wynik) {
+  document.getElementById("soc").textContent =
+    wynik.soc;
+
+  document.getElementById("pcq").textContent =
+    wynik.pcq;
+
+  document.getElementById("olbi").textContent =
+    Number(wynik.olbi).toFixed(2);
+
+  oczekiwanie.hidden = true;
+  raport.hidden = false;
+
+  if (timer !== null) {
+    clearInterval(timer);
+    timer = null;
+  }
+}
+
+async function sprawdzWynik() {
+  if (trwaSprawdzanie || !raport.hidden) return;
+
+  const sessionId = sessionStorage.getItem(STORAGE_KEY);
+
+  if (!sessionId) {
+    status.textContent =
+      "Nie znaleziono identyfikatora sesji.";
+    return;
+  }
+
+  trwaSprawdzanie = true;
+
+  try {
+    const adres =
+      "./wyniki/" +
+      encodeURIComponent(sessionId) +
+      ".json?t=" + Date.now();
+
+    const odpowiedz = await fetch(adres, {
+      cache: "no-store"
+    });
+
+    if (odpowiedz.status === 404) {
+      status.textContent =
+        "Wynik nie jest jeszcze gotowy. " +
+        "Sprawdzimy ponownie automatycznie.";
+      return;
     }
-  </script>
-</body>
-</html>
+
+    if (!odpowiedz.ok) {
+      throw new Error("Błąd pobierania");
+    }
+
+    const wynik = await odpowiedz.json();
+
+    const soc = Number(wynik.soc);
+    const pcq = Number(wynik.pcq);
+    const olbi = Number(wynik.olbi);
+
+    if (
+      !Number.isInteger(soc) ||
+      !Number.isInteger(pcq) ||
+      !Number.isFinite(olbi) ||
+      soc < 29 || soc > 203 ||
+      pcq < 24 || pcq > 144 ||
+      olbi < 1 || olbi > 4
+    ) {
+      throw new Error("Nieprawidłowe dane wyniku");
+    }
+
+    pokazRaport({ soc, pcq, olbi });
+
+  } catch (blad) {
+    status.textContent =
+      "Nie udało się pobrać wyniku. " +
+      "Możesz ponowić sprawdzenie.";
+  } finally {
+    trwaSprawdzanie = false;
+  }
+}
+
+function rozpocznijSprawdzanie() {
+  if (timer !== null) return;
+
+  sprawdzWynik();
+
+  timer = setInterval(() => {
+    if (!raport.hidden) return;
+
+    liczbaProb++;
+
+    if (liczbaProb >= MAKS_PROB) {
+      clearInterval(timer);
+      timer = null;
+
+      status.textContent =
+        "Automatyczne sprawdzanie zakończone. " +
+        "Kliknij „Sprawdź wynik”, aby spróbować ponownie.";
+
+      return;
+    }
+
+    sprawdzWynik();
+  }, ODSTEP);
+}
+
+function rozpocznijBadanie() {
+  const sessionId = crypto.randomUUID();
+
+  const parametry = new URLSearchParams({
+    id: FORM_ID
+  });
+
+  parametry.set(QUESTION_ID, sessionId);
+
+  const adres =
+    "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?" +
+    parametry.toString();
+
+  // Otwieramy Forms w nowej karcie.
+  const karta = window.open(adres, "_blank");
+
+  if (!karta) {
+    status.textContent =
+      "Przeglądarka zablokowała otwarcie ankiety.";
+
+    pokazOczekiwanie();
+
+    const link = document.createElement("a");
+    link.href = adres;
+    link.target = "_blank";
+    link.rel = "noopener";
+    link.textContent = "Otwórz ankietę";
+
+    status.appendChild(document.createElement(
