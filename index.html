@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Badanie współczesnego przywództwa</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f2f5f9;
+      color: #243247;
+      text-align: center;
+      padding: 40px 20px;
+    }
+    .panel {
+      background: white;
+      max-width: 650px;
+      margin: 40px auto;
+      padding: 35px;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px #00000012;
+    }
+    button {
+      background: #087b83;
+      color: white;
+      border: none;
+      padding: 16px 30px;
+      font-size: 17px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #05636a;
+    }
+  </style>
+</head>
+<body>
+  <main class="panel">
+    <h1>Badanie współczesnego przywództwa</h1>
+
+    <p>
+      Zapraszamy do udziału w badaniu dotyczącym
+      poczucia koherencji, kapitału psychologicznego
+      oraz wypalenia zawodowego.
+    </p>
+
+    <p>
+      Wypełnienie kwestionariusza zajmuje około 16–20 minut.
+    </p>
+
+    <p>
+      Po zakończeniu badania będzie można sprawdzić
+      swój indywidualny wynik.
+    </p>
+
+    <button type="button" onclick="rozpocznijBadanie()">
+      Rozpocznij badanie
+    </button>
+  </main>
+
+  <script>
+    function rozpocznijBadanie() {
+      const identyfikator = crypto.randomUUID();
+
+      sessionStorage.setItem(
+        "identyfikatorBadania",
+        identyfikator
+      );
+
+      const formularz =
+        "https://forms.cloud.microsoft/Pages/ResponsePage.aspx";
+
+      const parametry = new URLSearchParams({
+        id: "E7eM2UPahUGylzeiCtfJzdeKWhhw0KhCvOeFjjcoUzdUREZLVENNVFZKMjhRWEcyUjJFTzNHNUFISi4u",
+        r8a66f235eb1544038736d4c6115bb5d1: identyfikator
+      });
+
+      window.location.href = formularz + "?" + parametry.toString();
+    }
+  </script>
+</body>
+</html>
