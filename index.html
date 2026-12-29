@@ -200,7 +200,7 @@ button:focus-visible {
   margin-top: 12px;
 }
 
-/* PDF */
+/* PRZYCISK PDF */
 
 .przycisk-pdf {
   background: #17633d;
@@ -218,29 +218,37 @@ button:focus-visible {
   line-height: 1.6;
 }
 
+/* =====================================
+   FORMATOWANIE PDF - DWIE STRONY A4
+   ===================================== */
+
 @media print {
 
   @page {
-    size: A4;
-    margin: 15mm;
+    size: A4 portrait;
+    margin: 12mm 14mm;
   }
 
   html,
   body {
     background: white !important;
     color: #243247 !important;
-    padding: 0;
-    margin: 0;
+    padding: 0 !important;
+    margin: 0 !important;
+    font-size: 11px;
+    line-height: 1.35;
   }
 
   .panel {
-    max-width: none;
-    width: 100%;
-    margin: 0;
-    padding: 0;
-    box-shadow: none;
-    border-radius: 0;
+    max-width: none !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
   }
+
+  /* Ukrycie elementów niepotrzebnych w PDF */
 
   #start,
   #oczekiwanie,
@@ -255,20 +263,91 @@ button:focus-visible {
     display: block !important;
   }
 
+  h1 {
+    font-size: 20px;
+    margin: 0 0 10px 0;
+  }
+
+  h2 {
+    font-size: 16px;
+    margin: 0 0 12px 0;
+  }
+
+  h3 {
+    font-size: 13px;
+    margin: 0 0 8px 0;
+  }
+
+  .intro {
+    font-size: 11px;
+    line-height: 1.4;
+    margin-bottom: 12px;
+  }
+
+  /* Karty wyników */
+
   .skala-karta {
+    background: #f8fbfd !important;
+    border: 1px solid #dce5ec !important;
+    border-radius: 8px;
+    padding: 12px !important;
+    margin: 10px 0 !important;
+
     break-inside: avoid;
     page-break-inside: avoid;
-    background: #f8fbfd !important;
-    border: 1px solid #dce5ec;
-    margin: 14px 0;
-    padding: 15px;
   }
+
+  .wartosc {
+    font-size: 12px;
+    margin: 5px 0 22px 0;
+  }
+
+  .wartosc strong {
+    font-size: 18px;
+    color: #075c68 !important;
+  }
+
+  .pasek {
+    height: 15px;
+  }
+
+  .wskaznik {
+    height: 32px;
+    top: -8px;
+  }
+
+  .wskaznik::before {
+    top: -17px;
+    font-size: 14px;
+  }
+
+  .podzialka {
+    font-size: 10px;
+    margin-top: 12px;
+  }
+
+  .etykiety {
+    font-size: 10px;
+    margin-top: 8px;
+  }
+
+  .opis {
+    font-size: 10.5px;
+    line-height: 1.4;
+    margin: 10px 0 0 0;
+    text-align: justify;
+    text-align-last: left;
+  }
+
+  /* Zachowanie kolorów */
 
   .pasek,
   .segment,
-  .wskaznik {
-    -webkit-print-color-adjust: exact;
-    print-color-adjust: exact;
+  .wskaznik,
+  .skala-karta,
+  .ostrzezenie {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
   }
 
   .niebieski {
@@ -287,18 +366,46 @@ button:focus-visible {
     background: #df918c !important;
   }
 
-  .wartosc strong {
-    color: #075c68 !important;
+  /* Podział na dwie strony */
+
+  #kartaSOC {
+    break-after: page;
+    page-break-after: always;
   }
 
-  .ostrzezenie,
-  .podpis {
+  #kartaPCQ,
+  #kartaOLBI {
+    break-before: auto;
+    page-break-before: auto;
+  }
+
+  /* Zastrzeżenie */
+
+  #zastrzezenieWynikow {
+    font-size: 10px;
+    line-height: 1.35;
+    padding: 9px;
+    margin: 10px 0;
     break-inside: avoid;
     page-break-inside: avoid;
   }
 
-  h1 {
-    margin-top: 0;
+  /* Podziękowanie i podpis */
+
+  .podpis {
+    font-size: 10px;
+    line-height: 1.35;
+    margin-top: 10px;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .podpis p {
+    margin: 3px 0;
+  }
+
+  .podpis br {
+    line-height: 1;
   }
 
   h2,
@@ -306,6 +413,7 @@ button:focus-visible {
     break-after: avoid;
     page-break-after: avoid;
   }
+
 }
 </style>
 </head>
@@ -322,37 +430,37 @@ button:focus-visible {
 
 <div class="intro">
 
-  <p>
-    <strong>Droga Uczestniczko, Drogi Uczestniku,</strong>
-  </p>
+<p>
+<strong>Droga Uczestniczko, Drogi Uczestniku,</strong>
+</p>
 
-  <p class="akapit">
-    Serdecznie zapraszamy Cię do wypełnienia poniższej ankiety,
-    mającej na celu zbadanie
-    <strong>poziomu poczucia koherencji</strong>
-    (zrozumiałości, zaradności i sensowności),
-    <strong>kapitału psychologicznego HERO</strong>
-    (nadziei, poczucia własnej skuteczności,
-    odporności psychicznej i optymizmu) oraz
-    <strong>wypalenia zawodowego</strong>
-    menedżerek i menedżerów.
-  </p>
+<p class="akapit">
+Serdecznie zapraszamy Cię do wypełnienia poniższej ankiety,
+mającej na celu zbadanie
+<strong>poziomu poczucia koherencji</strong>
+(zrozumiałości, zaradności i sensowności),
+<strong>kapitału psychologicznego HERO</strong>
+(nadziei, poczucia własnej skuteczności,
+odporności psychicznej i optymizmu) oraz
+<strong>wypalenia zawodowego</strong>
+menedżerek i menedżerów.
+</p>
 
-  <p class="akapit">
-    Badanie realizujemy w ramach pracy dyplomowej
-    Studiów Podyplomowych
-    <strong>
-      EMBA w Instytucie Nauk Ekonomicznych
-      Polskiej Akademii Nauk
-    </strong>
-    w Warszawie, pod opieką
-    <strong>prof. dr hab. Joanny Moczydłowskiej.</strong>
-    Członkami zespołu badawczego są
-    dr n. med. Anna Kieszkowska-Grudny,
-    dr inż. Monika Jolanta Gieryń,
-    mgr inż. Renata Lepionka-Michalak
-    oraz mgr inż. Przemysław Semeniuk.
-  </p>
+<p class="akapit">
+Badanie realizujemy w ramach pracy dyplomowej
+Studiów Podyplomowych
+<strong>
+EMBA w Instytucie Nauk Ekonomicznych
+Polskiej Akademii Nauk
+</strong>
+w Warszawie, pod opieką
+<strong>prof. dr hab. Joanny Moczydłowskiej.</strong>
+Członkami zespołu badawczego są
+dr n. med. Anna Kieszkowska-Grudny,
+dr inż. Monika Jolanta Gieryń,
+mgr inż. Renata Lepionka-Michalak
+oraz mgr inż. Przemysław Semeniuk.
+</p>
 
 </div>
 
@@ -389,7 +497,8 @@ Po zakończeniu ankiety wróć na tę stronę.
 <br><br>
 
 Przygotowanie indywidualnego wyniku
-zajmuje zazwyczaj około <strong>1–2 minut</strong>.
+zajmuje zazwyczaj około
+<strong>1–2 minut</strong>.
 
 <br><br>
 
@@ -424,37 +533,42 @@ Poniżej znajduje się indywidualne podsumowanie wyników.
 
 <!-- SOC-29 -->
 
-<article class="skala-karta">
+<article class="skala-karta" id="kartaSOC">
 
 <h3>SOC-29 – poczucie koherencji</h3>
 
 <p class="wartosc">
-Twój wynik: <strong id="soc"></strong> pkt
+Twój wynik:
+<strong id="soc"></strong> pkt
 </p>
 
 <div class="pasek" role="img" id="socOpisSkali">
-  <span class="segment niebieski"></span>
-  <span class="segment zolty"></span>
-  <span class="segment zielony"></span>
-  <span class="wskaznik" id="socWskaznik"></span>
+
+<span class="segment niebieski"></span>
+<span class="segment zolty"></span>
+<span class="segment zielony"></span>
+
+<span class="wskaznik" id="socWskaznik"></span>
+
 </div>
 
 <div class="podzialka">
-  <span>29</span>
-  <span>87</span>
-  <span>145</span>
-  <span>203</span>
+<span>29</span>
+<span>87</span>
+<span>145</span>
+<span>203</span>
 </div>
 
 <div class="etykiety">
-  <span>Niższy</span>
-  <span>Umiarkowany</span>
-  <span>Wyższy</span>
+<span>Niższy</span>
+<span>Umiarkowany</span>
+<span>Wyższy</span>
 </div>
 
 <p class="opis">
-Poczucie koherencji opisuje sposób, w jaki postrzegasz
-i interpretujesz otaczającą rzeczywistość:
+Poczucie koherencji opisuje sposób,
+w jaki postrzegasz i interpretujesz
+otaczającą rzeczywistość:
 na ile jest ona dla Ciebie zrozumiała,
 możliwa do opanowania oraz warta zaangażowania.
 </p>
@@ -472,32 +586,36 @@ możliwa do opanowania i warta zaangażowania.
 
 <!-- PCQ -->
 
-<article class="skala-karta">
+<article class="skala-karta" id="kartaPCQ">
 
 <h3>PCQ – kapitał psychologiczny</h3>
 
 <p class="wartosc">
-Twój wynik: <strong id="pcq"></strong> pkt
+Twój wynik:
+<strong id="pcq"></strong> pkt
 </p>
 
 <div class="pasek" role="img" id="pcqOpisSkali">
-  <span class="segment niebieski"></span>
-  <span class="segment zolty"></span>
-  <span class="segment zielony"></span>
-  <span class="wskaznik" id="pcqWskaznik"></span>
+
+<span class="segment niebieski"></span>
+<span class="segment zolty"></span>
+<span class="segment zielony"></span>
+
+<span class="wskaznik" id="pcqWskaznik"></span>
+
 </div>
 
 <div class="podzialka">
-  <span>24</span>
-  <span>64</span>
-  <span>104</span>
-  <span>144</span>
+<span>24</span>
+<span>64</span>
+<span>104</span>
+<span>144</span>
 </div>
 
 <div class="etykiety">
-  <span>Niższy</span>
-  <span>Umiarkowany</span>
-  <span>Wyższy</span>
+<span>Niższy</span>
+<span>Umiarkowany</span>
+<span>Wyższy</span>
 </div>
 
 <p class="opis">
@@ -521,32 +639,36 @@ i pozytywnym nastawieniem do przyszłości.
 
 <!-- OLBI -->
 
-<article class="skala-karta">
+<article class="skala-karta" id="kartaOLBI">
 
 <h3>OLBI – wypalenie zawodowe</h3>
 
 <p class="wartosc">
-Twój średni wynik: <strong id="olbi"></strong>
+Twój średni wynik:
+<strong id="olbi"></strong>
 </p>
 
 <div class="pasek" role="img" id="olbiOpisSkali">
-  <span class="segment zielony"></span>
-  <span class="segment zolty"></span>
-  <span class="segment czerwony"></span>
-  <span class="wskaznik" id="olbiWskaznik"></span>
+
+<span class="segment zielony"></span>
+<span class="segment zolty"></span>
+<span class="segment czerwony"></span>
+
+<span class="wskaznik" id="olbiWskaznik"></span>
+
 </div>
 
 <div class="podzialka">
-  <span>1,00</span>
-  <span>2,00</span>
-  <span>3,00</span>
-  <span>4,00</span>
+<span>1,00</span>
+<span>2,00</span>
+<span>3,00</span>
+<span>4,00</span>
 </div>
 
 <div class="etykiety">
-  <span>Niższe nasilenie</span>
-  <span>Umiarkowane</span>
-  <span>Wyższe nasilenie</span>
+<span>Niższe nasilenie</span>
+<span>Umiarkowane</span>
+<span>Wyższe nasilenie</span>
 </div>
 
 <p class="opis">
@@ -567,11 +689,14 @@ i utraty zaangażowania.
 
 <!-- INFORMACJA O WYNIKACH -->
 
-<div class="ostrzezenie">
+<div class="ostrzezenie" id="zastrzezenieWynikow">
+
 <strong>Ważne:</strong>
+
 Wyniki mają charakter informacyjny i opisowy.
 Nie stanowią diagnozy psychologicznej ani medycznej.
 Przedziały na skalach mają charakter orientacyjny.
+
 </div>
 
 <!-- PODZIĘKOWANIE -->
@@ -606,7 +731,7 @@ Mgr inż. Przemysław Semeniuk
   type="button"
   id="przyciskPDF"
   class="przycisk-pdf">
-  Zapisz wynik do PDF
+Zapisz wynik do PDF
 </button>
 
 <p id="informacjaPDF" class="informacja-pdf">
@@ -614,7 +739,9 @@ Po kliknięciu wybierz w oknie drukowania
 opcję „Zapisz jako PDF”.
 </p>
 
-<p id="czasWyniku" class="komunikat" aria-live="polite"></p>
+<p id="czasWyniku"
+   class="komunikat"
+   aria-live="polite"></p>
 
 </section>
 
@@ -625,7 +752,8 @@ opcję „Zapisz jako PDF”.
 <h2>Wynik nie jest już dostępny</h2>
 
 <p class="komunikat">
-Upłynął okres dostępności indywidualnego wyniku badania.
+Upłynął okres dostępności
+indywidualnego wyniku badania.
 </p>
 
 <p class="komunikat">
