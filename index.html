@@ -1,11 +1,14 @@
 <!DOCTYPE html>
 <html lang="pl">
+
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Badanie liderów</title>
 
 <style>
+
 * {
   box-sizing: border-box;
 }
@@ -21,9 +24,10 @@ body {
 
 .panel {
   background: white;
-  max-width: 760px;
+  max-width: 988px;
+  width: 100%;
   margin: 20px auto;
-  padding: clamp(18px, 5vw, 35px);
+  padding: clamp(18px, 5vw, 40px);
   border-radius: 12px;
   box-shadow: 0 4px 20px #00000012;
 }
@@ -31,7 +35,7 @@ body {
 button {
   background: #087b83;
   color: white;
-  border: 0;
+  border: none;
   padding: 16px 30px;
   font-size: 17px;
   border-radius: 8px;
@@ -78,7 +82,7 @@ button:focus-visible {
   background: #f8fbfd;
   border: 1px solid #dce5ec;
   border-radius: 12px;
-  padding: 22px;
+  padding: 25px;
   margin: 22px 0;
 }
 
@@ -97,7 +101,7 @@ button:focus-visible {
 }
 
 .pasek {
-  height: 20px;
+  height: 22px;
   display: flex;
   position: relative;
   border-radius: 7px;
@@ -135,17 +139,16 @@ button:focus-visible {
 
 .wskaznik {
   position: absolute;
-  left: 0;
   top: -10px;
-  height: 40px;
+  height: 42px;
   width: 3px;
   background: #18283b;
   transform: translateX(-50%);
   z-index: 2;
 }
 
-.wskaznik:before {
-  content: '▼';
+.wskaznik::before {
+  content: "▼";
   position: absolute;
   top: -19px;
   left: 50%;
@@ -155,24 +158,11 @@ button:focus-visible {
 }
 
 .podzialka {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  display: flex;
+  justify-content: space-between;
   margin-top: 15px;
   color: #445469;
   font-size: 13px;
-}
-
-.podzialka span:first-child {
-  text-align: left;
-}
-
-.podzialka span:nth-child(2),
-.podzialka span:nth-child(3) {
-  text-align: center;
-}
-
-.podzialka span:last-child {
-  text-align: right;
 }
 
 .etykiety {
@@ -180,7 +170,7 @@ button:focus-visible {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 4px;
   text-align: center;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: bold;
   margin-top: 12px;
 }
@@ -197,9 +187,113 @@ button:focus-visible {
   margin: 5px 0;
 }
 
-[aria-live] {
-  min-height: 1em;
+.przycisk-pdf {
+  background: #17633d;
+  margin-top: 25px;
+  margin-bottom: 20px;
 }
+
+.przycisk-pdf:hover {
+  background: #104b2e;
+}
+
+.informacja-pdf {
+  font-size: 13px;
+  color: #526174;
+  line-height: 1.6;
+}
+
+@media print {
+
+  @page {
+    size: A4;
+    margin: 15mm;
+  }
+
+  html,
+  body {
+    background: white !important;
+    color: #243247 !important;
+    padding: 0;
+    margin: 0;
+  }
+
+  .panel {
+    max-width: none;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    box-shadow: none;
+    border-radius: 0;
+  }
+
+  #start,
+  #oczekiwanie,
+  #wygaslo,
+  #przyciskPDF,
+  #informacjaPDF,
+  #czasWyniku {
+    display: none !important;
+  }
+
+  #raport {
+    display: block !important;
+  }
+
+  .skala-karta {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    background: #f8fbfd !important;
+    border: 1px solid #dce5ec;
+    margin: 14px 0;
+    padding: 15px;
+  }
+
+  .pasek,
+  .segment,
+  .wskaznik {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .niebieski {
+    background: #79add7 !important;
+  }
+
+  .zolty {
+    background: #eac76d !important;
+  }
+
+  .zielony {
+    background: #76bda4 !important;
+  }
+
+  .czerwony {
+    background: #df918c !important;
+  }
+
+  .wartosc strong {
+    color: #075c68 !important;
+  }
+
+  .ostrzezenie,
+  .podpis {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  h1 {
+    margin-top: 0;
+  }
+
+  h2,
+  h3 {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+}
+
 </style>
 </head>
 
@@ -209,12 +303,17 @@ button:focus-visible {
 
 <h1>Badanie liderów</h1>
 
+
+<!-- START BADANIA -->
+
 <section id="start">
 
 <div class="intro">
 
 <p>
-<strong>Droga Uczestniczko, Drogi Uczestniku,</strong>
+<strong>
+Droga Uczestniczko, Drogi Uczestniku,
+</strong>
 </p>
 
 <p>
@@ -237,7 +336,9 @@ EMBA w Instytucie Nauk Ekonomicznych
 Polskiej Akademii Nauk
 </strong>
 w Warszawie, pod opieką
-<strong>prof. dr hab. Joanny Moczydłowskiej.</strong>
+<strong>
+prof. dr hab. Joanny Moczydłowskiej.
+</strong>
 
 Członkami zespołu badawczego są
 dr n. med. Anna Kieszkowska-Grudny,
@@ -260,6 +361,8 @@ Rozpocznij badanie
 </section>
 
 
+<!-- OCZEKIWANIE -->
+
 <section id="oczekiwanie" hidden>
 
 <h2>Oczekiwanie na wynik</h2>
@@ -280,12 +383,14 @@ Po zakończeniu ankiety wróć na tę stronę.
 <br><br>
 
 Przygotowanie indywidualnego wyniku
-zajmuje zazwyczaj około <strong>1–2 minut</strong>.
+zajmuje zazwyczaj około
+<strong>1–2 minut</strong>.
 
 <br><br>
 
 Strona automatycznie sprawdza dostępność wyniku
-co 5 sekund. Nie musisz jej odświeżać.
+co 5 sekund.
+Nie musisz jej odświeżać.
 
 <br><br>
 
@@ -296,12 +401,18 @@ przez maksymalnie 5 minut.
 
 </div>
 
-<p id="status" class="komunikat" aria-live="polite">
+<p id="status"
+   class="komunikat"
+   aria-live="polite">
+
 Oczekiwanie na przetworzenie odpowiedzi...
+
 </p>
 
 </section>
 
+
+<!-- RAPORT -->
 
 <section id="raport" hidden>
 
@@ -324,29 +435,36 @@ Twój wynik:
 <strong id="soc"></strong> pkt
 </p>
 
-<div class="pasek" role="img" id="socOpisSkali">
-  <span class="segment niebieski"></span>
-  <span class="segment zolty"></span>
-  <span class="segment zielony"></span>
-  <span class="wskaznik" id="socWskaznik"></span>
+<div class="pasek"
+     role="img"
+     id="socOpisSkali">
+
+<span class="segment niebieski"></span>
+<span class="segment zolty"></span>
+<span class="segment zielony"></span>
+
+<span class="wskaznik"
+      id="socWskaznik"></span>
+
 </div>
 
 <div class="podzialka">
-  <span>29</span>
-  <span>87</span>
-  <span>145</span>
-  <span>203</span>
+<span>29</span>
+<span>87</span>
+<span>145</span>
+<span>203</span>
 </div>
 
 <div class="etykiety">
-  <span>Niższy</span>
-  <span>Umiarkowany</span>
-  <span>Wyższy</span>
+<span>Niższy</span>
+<span>Umiarkowany</span>
+<span>Wyższy</span>
 </div>
 
 <p class="opis">
-Poczucie koherencji opisuje sposób, w jaki postrzegasz
-i interpretujesz otaczającą rzeczywistość:
+Poczucie koherencji opisuje sposób,
+w jaki postrzegasz i interpretujesz
+otaczającą rzeczywistość:
 na ile jest ona dla Ciebie zrozumiała,
 możliwa do opanowania oraz warta zaangażowania.
 </p>
@@ -374,24 +492,30 @@ Twój wynik:
 <strong id="pcq"></strong> pkt
 </p>
 
-<div class="pasek" role="img" id="pcqOpisSkali">
-  <span class="segment niebieski"></span>
-  <span class="segment zolty"></span>
-  <span class="segment zielony"></span>
-  <span class="wskaznik" id="pcqWskaznik"></span>
+<div class="pasek"
+     role="img"
+     id="pcqOpisSkali">
+
+<span class="segment niebieski"></span>
+<span class="segment zolty"></span>
+<span class="segment zielony"></span>
+
+<span class="wskaznik"
+      id="pcqWskaznik"></span>
+
 </div>
 
 <div class="podzialka">
-  <span>24</span>
-  <span>64</span>
-  <span>104</span>
-  <span>144</span>
+<span>24</span>
+<span>64</span>
+<span>104</span>
+<span>144</span>
 </div>
 
 <div class="etykiety">
-  <span>Niższy</span>
-  <span>Umiarkowany</span>
-  <span>Wyższy</span>
+<span>Niższy</span>
+<span>Umiarkowany</span>
+<span>Wyższy</span>
 </div>
 
 <p class="opis">
@@ -425,24 +549,30 @@ Twój średni wynik:
 <strong id="olbi"></strong>
 </p>
 
-<div class="pasek" role="img" id="olbiOpisSkali">
-  <span class="segment zielony"></span>
-  <span class="segment zolty"></span>
-  <span class="segment czerwony"></span>
-  <span class="wskaznik" id="olbiWskaznik"></span>
+<div class="pasek"
+     role="img"
+     id="olbiOpisSkali">
+
+<span class="segment zielony"></span>
+<span class="segment zolty"></span>
+<span class="segment czerwony"></span>
+
+<span class="wskaznik"
+      id="olbiWskaznik"></span>
+
 </div>
 
 <div class="podzialka">
-  <span>1,00</span>
-  <span>2,00</span>
-  <span>3,00</span>
-  <span>4,00</span>
+<span>1,00</span>
+<span>2,00</span>
+<span>3,00</span>
+<span>4,00</span>
 </div>
 
 <div class="etykiety">
-  <span>Niższe nasilenie</span>
-  <span>Umiarkowane</span>
-  <span>Wyższe nasilenie</span>
+<span>Niższe nasilenie</span>
+<span>Umiarkowane</span>
+<span>Wyższe nasilenie</span>
 </div>
 
 <p class="opis">
@@ -462,6 +592,8 @@ i utraty zaangażowania.
 </article>
 
 
+<!-- INFORMACJA O WYNIKACH -->
+
 <div class="ostrzezenie">
 
 <strong>Ważne:</strong>
@@ -472,6 +604,8 @@ Przedziały na skalach mają charakter orientacyjny.
 
 </div>
 
+
+<!-- PODZIĘKOWANIE -->
 
 <div class="podpis">
 
@@ -497,12 +631,36 @@ Mgr inż. Przemysław Semeniuk
 
 </div>
 
+
+<!-- PRZYCISK PDF -->
+
+<button
+  type="button"
+  id="przyciskPDF"
+  class="przycisk-pdf">
+
+Zapisz wynik do PDF
+
+</button>
+
+<p id="informacjaPDF" class="informacja-pdf">
+
+Po kliknięciu wybierz w oknie drukowania
+opcję „Zapisz jako PDF”.
+
+</p>
+
+
+<!-- LICZNIK -->
+
 <p id="czasWyniku"
    class="komunikat"
    aria-live="polite"></p>
 
 </section>
 
+
+<!-- WYGASŁO -->
 
 <section id="wygaslo" hidden>
 
@@ -525,19 +683,23 @@ Wynik nie może zostać ponownie wyświetlony.
 <script>
 
 const STORAGE_KEY = "identyfikatorBadania";
+
 const DISPLAY_KEY = "czasPierwszegoWyswietlenia";
 
 const FORM_ID =
-  "E7eM2UPahUGylzeiCtfJzdeKWhhw0KhCvOeFjjcoUzdUREZLVENNVFZKMjhRWEcyUjJFTzNHNUFISi4u";
+"E7eM2UPahUGylzeiCtfJzdeKWhhw0KhCvOeFjjcoUzdUREZLVENNVFZKMjhRWEcyUjJFTzNHNUFISi4u";
 
 const QUESTION_ID =
-  "r8a66f235eb1544038736d4c6115bb5d1";
+"r8a66f235eb1544038736d4c6115bb5d1";
 
 const CZAS_DOSTEPNOSCI = 5 * 60 * 1000;
 
 let timer = null;
+
 let timerWygasania = null;
+
 let trwaSprawdzanie = false;
+
 let terminWygasniecia = null;
 
 
@@ -554,14 +716,18 @@ function pokazSekcje(id) {
       sekcja !== id;
 
   }
+
 }
 
 
 function zatrzymajSprawdzanie() {
 
   if (timer !== null) {
+
     clearInterval(timer);
+
     timer = null;
+
   }
 
 }
@@ -572,8 +738,11 @@ function wygasWynik() {
   zatrzymajSprawdzanie();
 
   if (timerWygasania !== null) {
+
     clearInterval(timerWygasania);
+
     timerWygasania = null;
+
   }
 
   terminWygasniecia = null;
@@ -602,15 +771,21 @@ function kontrolujWygasanie() {
     terminWygasniecia - Date.now();
 
   if (pozostalo <= 0) {
+
     wygasWynik();
+
     return;
+
   }
 
-  const sekundy = Math.ceil(pozostalo / 1000);
+  const sekundy =
+    Math.ceil(pozostalo / 1000);
 
-  const minuty = Math.floor(sekundy / 60);
+  const minuty =
+    Math.floor(sekundy / 60);
 
-  const resztaSekund = sekundy % 60;
+  const resztaSekund =
+    sekundy % 60;
 
   document.getElementById("czasWyniku").textContent =
     "Pozostały czas dostępności: " +
@@ -620,7 +795,13 @@ function kontrolujWygasanie() {
 }
 
 
-function ustawSkale(id, wartosc, min, max, etykieta) {
+function ustawSkale(
+  id,
+  wartosc,
+  min,
+  max,
+  etykieta
+) {
 
   const procent =
     ((wartosc - min) / (max - min)) * 100;
@@ -643,21 +824,25 @@ function ustawSkale(id, wartosc, min, max, etykieta) {
 
 function rozpocznijBadanie() {
 
-  const identyfikator = crypto.randomUUID();
+  const identyfikator =
+    crypto.randomUUID();
 
   sessionStorage.setItem(
     STORAGE_KEY,
     identyfikator
   );
 
-  sessionStorage.removeItem(DISPLAY_KEY);
+  sessionStorage.removeItem(
+    DISPLAY_KEY
+  );
 
   const formularz =
     "https://forms.cloud.microsoft/Pages/ResponsePage.aspx";
 
-  const parametry = new URLSearchParams({
-    id: FORM_ID
-  });
+  const parametry =
+    new URLSearchParams({
+      id: FORM_ID
+    });
 
   parametry.set(
     QUESTION_ID,
@@ -667,10 +852,11 @@ function rozpocznijBadanie() {
   const adres =
     formularz + "?" + parametry.toString();
 
-  const nowaKarta = window.open(
-    adres,
-    "_blank"
-  );
+  const nowaKarta =
+    window.open(
+      adres,
+      "_blank"
+    );
 
   pokazSekcje("oczekiwanie");
 
@@ -692,7 +878,9 @@ async function sprawdzWynik() {
   if (trwaSprawdzanie) return;
 
   const identyfikator =
-    sessionStorage.getItem(STORAGE_KEY);
+    sessionStorage.getItem(
+      STORAGE_KEY
+    );
 
   if (!identyfikator) {
 
@@ -700,6 +888,7 @@ async function sprawdzWynik() {
       "Nie znaleziono identyfikatora sesji.";
 
     return;
+
   }
 
   trwaSprawdzanie = true;
@@ -707,13 +896,15 @@ async function sprawdzWynik() {
   const adres =
     "./wyniki/" +
     encodeURIComponent(identyfikator) +
-    ".json?t=" + Date.now();
+    ".json?t=" +
+    Date.now();
 
   try {
 
-    const odpowiedz = await fetch(adres, {
-      cache: "no-store"
-    });
+    const odpowiedz =
+      await fetch(adres, {
+        cache: "no-store"
+      });
 
     if (odpowiedz.status === 404) {
 
@@ -722,79 +913,133 @@ async function sprawdzWynik() {
         "Sprawdzamy ponownie automatycznie...";
 
       return;
+
     }
 
     if (!odpowiedz.ok) {
-      throw new Error("Błąd pobierania");
+
+      throw new Error(
+        "Błąd pobierania"
+      );
+
     }
 
-    const wynik = await odpowiedz.json();
+    const wynik =
+      await odpowiedz.json();
 
-    const soc = Number(wynik.soc);
-    const pcq = Number(wynik.pcq);
-    const olbi = Number(wynik.olbi);
+    const soc =
+      Number(wynik.soc);
+
+    const pcq =
+      Number(wynik.pcq);
+
+    const olbi =
+      Number(wynik.olbi);
 
     if (
       !Number.isInteger(soc) ||
       !Number.isInteger(pcq) ||
       !Number.isFinite(olbi) ||
-      soc < 29 || soc > 203 ||
-      pcq < 24 || pcq > 144 ||
-      olbi < 1 || olbi > 4
+      soc < 29 ||
+      soc > 203 ||
+      pcq < 24 ||
+      pcq > 144 ||
+      olbi < 1 ||
+      olbi > 4
     ) {
-      throw new Error("Nieprawidłowy wynik");
+
+      throw new Error(
+        "Nieprawidłowy wynik"
+      );
+
     }
 
-    const terminGitHub = Date.parse(
-      wynik.expiresAt
-    );
+    const terminGitHub =
+      Date.parse(
+        wynik.expiresAt
+      );
 
     if (
       !Number.isFinite(terminGitHub) ||
       Date.now() >= terminGitHub
     ) {
+
       wygasWynik();
+
       return;
+
     }
 
-    let czasPierwszegoWyswietlenia = Number(
-      sessionStorage.getItem(DISPLAY_KEY)
-    );
+    let czasPierwszegoWyswietlenia =
+      Number(
+        sessionStorage.getItem(
+          DISPLAY_KEY
+        )
+      );
 
     if (!czasPierwszegoWyswietlenia) {
 
-      czasPierwszegoWyswietlenia = Date.now();
+      czasPierwszegoWyswietlenia =
+        Date.now();
 
       sessionStorage.setItem(
         DISPLAY_KEY,
-        String(czasPierwszegoWyswietlenia)
+        String(
+          czasPierwszegoWyswietlenia
+        )
       );
 
     }
 
-    terminWygasniecia = Math.min(
-      czasPierwszegoWyswietlenia +
-      CZAS_DOSTEPNOSCI,
-      terminGitHub
-    );
+    terminWygasniecia =
+      Math.min(
+        czasPierwszegoWyswietlenia +
+        CZAS_DOSTEPNOSCI,
+        terminGitHub
+      );
 
-    if (Date.now() >= terminWygasniecia) {
+    if (
+      Date.now() >= terminWygasniecia
+    ) {
+
       wygasWynik();
+
       return;
+
     }
 
-    document.getElementById("soc").textContent = soc;
+    document.getElementById("soc").textContent =
+      soc;
 
-    document.getElementById("pcq").textContent = pcq;
+    document.getElementById("pcq").textContent =
+      pcq;
 
     document.getElementById("olbi").textContent =
       olbi.toFixed(2).replace(".", ",");
 
-    ustawSkale("soc", soc, 29, 203, "SOC-29");
+    ustawSkale(
+      "soc",
+      soc,
+      29,
+      203,
+      "SOC-29"
+    );
 
-    ustawSkale("pcq", pcq, 24, 144, "PCQ");
+    ustawSkale(
+      "pcq",
+      pcq,
+      24,
+      144,
+      "PCQ"
+    );
 
-    ustawSkale("olbi", olbi, 1, 4, "OLBI");
+    ustawSkale(
+      "olbi",
+      olbi,
+      1,
+      4,
+      "OLBI"
+    );
 
     pokazSekcje("raport");
 
@@ -803,13 +1048,18 @@ async function sprawdzWynik() {
     kontrolujWygasanie();
 
     if (timerWygasania !== null) {
-      clearInterval(timerWygasania);
+
+      clearInterval(
+        timerWygasania
+      );
+
     }
 
-    timerWygasania = setInterval(
-      kontrolujWygasanie,
-      1000
-    );
+    timerWygasania =
+      setInterval(
+        kontrolujWygasanie,
+        1000
+      );
 
   } catch (blad) {
 
@@ -831,16 +1081,42 @@ function rozpocznijSprawdzanie() {
   sprawdzWynik();
 
   if (timer !== null) {
+
     clearInterval(timer);
+
   }
 
-  timer = setInterval(
-    sprawdzWynik,
-    5000
-  );
+  timer =
+    setInterval(
+      sprawdzWynik,
+      5000
+    );
 
 }
 
+
+/* ZAPIS DO PDF */
+
+function zapiszPDF() {
+
+  kontrolujWygasanie();
+
+  if (
+    terminWygasniecia === null ||
+    Date.now() >= terminWygasniecia ||
+    document.getElementById("raport").hidden
+  ) {
+
+    return;
+
+  }
+
+  window.print();
+
+}
+
+
+/* PRZYCISKI */
 
 document.getElementById(
   "startButton"
@@ -849,8 +1125,21 @@ document.getElementById(
   rozpocznijBadanie
 );
 
+document.getElementById(
+  "przyciskPDF"
+).addEventListener(
+  "click",
+  zapiszPDF
+);
 
-if (sessionStorage.getItem(STORAGE_KEY)) {
+
+/* PRZYWRACANIE SESJI */
+
+if (
+  sessionStorage.getItem(
+    STORAGE_KEY
+  )
+) {
 
   pokazSekcje("oczekiwanie");
 
@@ -859,15 +1148,29 @@ if (sessionStorage.getItem(STORAGE_KEY)) {
 }
 
 
+/* KONTROLA CZASU */
+
 document.addEventListener(
   "visibilitychange",
   () => {
 
     if (!document.hidden) {
+
       kontrolujWygasanie();
+
     }
 
   }
+);
+
+window.addEventListener(
+  "beforeprint",
+  kontrolujWygasanie
+);
+
+window.addEventListener(
+  "afterprint",
+  kontrolujWygasanie
 );
 
 </script>
