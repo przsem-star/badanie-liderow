@@ -70,8 +70,22 @@ button:focus-visible {
   display: none !important;
 }
 
-.intro,
-.opis,
+/* WYJUSTOWANIE TEKSTU */
+
+.intro {
+  text-align: justify;
+  text-justify: inter-word;
+  line-height: 1.7;
+  hyphens: auto;
+}
+
+.opis {
+  text-align: justify;
+  text-justify: inter-word;
+  line-height: 1.7;
+  hyphens: auto;
+}
+
 .podpis {
   text-align: left;
   line-height: 1.7;
@@ -202,6 +216,8 @@ button:focus-visible {
   color: #526174;
   line-height: 1.6;
 }
+
+/* FORMATOWANIE PDF */
 
 @media print {
 
