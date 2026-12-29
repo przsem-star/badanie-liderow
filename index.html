@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <html lang="pl">
-
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,7 +7,6 @@
 <title>Badanie liderów</title>
 
 <style>
-
 * {
   box-sizing: border-box;
 }
@@ -70,26 +68,39 @@ button:focus-visible {
   display: none !important;
 }
 
-/* WYJUSTOWANIE TEKSTU */
+/* WPROWADZENIE */
 
 .intro {
-  text-align: justify;
-  text-justify: inter-word;
+  text-align: left;
   line-height: 1.7;
-  hyphens: auto;
+}
+
+.intro .akapit {
+  text-align: justify;
+  text-align-last: left;
+  text-justify: inter-word;
+  margin: 0 0 20px 0;
 }
 
 .opis {
   text-align: justify;
+  text-align-last: left;
   text-justify: inter-word;
   line-height: 1.7;
-  hyphens: auto;
+  margin-top: 20px;
 }
 
 .podpis {
   text-align: left;
   line-height: 1.7;
+  margin-top: 28px;
 }
+
+.podpis p {
+  margin: 5px 0;
+}
+
+/* SKALE WYNIKÓW */
 
 .skala-karta {
   text-align: left;
@@ -189,17 +200,7 @@ button:focus-visible {
   margin-top: 12px;
 }
 
-.opis {
-  margin-top: 20px;
-}
-
-.podpis {
-  margin-top: 28px;
-}
-
-.podpis p {
-  margin: 5px 0;
-}
+/* PDF */
 
 .przycisk-pdf {
   background: #17633d;
@@ -216,8 +217,6 @@ button:focus-visible {
   color: #526174;
   line-height: 1.6;
 }
-
-/* FORMATOWANIE PDF */
 
 @media print {
 
@@ -307,9 +306,7 @@ button:focus-visible {
     break-after: avoid;
     page-break-after: avoid;
   }
-
 }
-
 </style>
 </head>
 
@@ -319,49 +316,43 @@ button:focus-visible {
 
 <h1>Badanie liderów</h1>
 
-
 <!-- START BADANIA -->
 
 <section id="start">
 
 <div class="intro">
 
-<p>
-<strong>
-Droga Uczestniczko, Drogi Uczestniku,
-</strong>
-</p>
+  <p>
+    <strong>Droga Uczestniczko, Drogi Uczestniku,</strong>
+  </p>
 
-<p>
-Serdecznie zapraszamy Cię do wypełnienia poniższej ankiety,
-mającej na celu zbadanie
-<strong>poziomu poczucia koherencji</strong>
-(zrozumiałości, zaradności i sensowności),
-<strong>kapitału psychologicznego HERO</strong>
-(nadziei, poczucia własnej skuteczności,
-odporności psychicznej i optymizmu) oraz
-<strong>wypalenia zawodowego</strong>
-menedżerek i menedżerów.
-</p>
+  <p class="akapit">
+    Serdecznie zapraszamy Cię do wypełnienia poniższej ankiety,
+    mającej na celu zbadanie
+    <strong>poziomu poczucia koherencji</strong>
+    (zrozumiałości, zaradności i sensowności),
+    <strong>kapitału psychologicznego HERO</strong>
+    (nadziei, poczucia własnej skuteczności,
+    odporności psychicznej i optymizmu) oraz
+    <strong>wypalenia zawodowego</strong>
+    menedżerek i menedżerów.
+  </p>
 
-<p>
-Badanie realizujemy w ramach pracy dyplomowej
-Studiów Podyplomowych
-<strong>
-EMBA w Instytucie Nauk Ekonomicznych
-Polskiej Akademii Nauk
-</strong>
-w Warszawie, pod opieką
-<strong>
-prof. dr hab. Joanny Moczydłowskiej.
-</strong>
-
-Członkami zespołu badawczego są
-dr n. med. Anna Kieszkowska-Grudny,
-dr inż. Monika Jolanta Gieryń,
-mgr inż. Renata Lepionka-Michalak
-oraz mgr inż. Przemysław Semeniuk.
-</p>
+  <p class="akapit">
+    Badanie realizujemy w ramach pracy dyplomowej
+    Studiów Podyplomowych
+    <strong>
+      EMBA w Instytucie Nauk Ekonomicznych
+      Polskiej Akademii Nauk
+    </strong>
+    w Warszawie, pod opieką
+    <strong>prof. dr hab. Joanny Moczydłowskiej.</strong>
+    Członkami zespołu badawczego są
+    dr n. med. Anna Kieszkowska-Grudny,
+    dr inż. Monika Jolanta Gieryń,
+    mgr inż. Renata Lepionka-Michalak
+    oraz mgr inż. Przemysław Semeniuk.
+  </p>
 
 </div>
 
@@ -375,7 +366,6 @@ Rozpocznij badanie
 </button>
 
 </section>
-
 
 <!-- OCZEKIWANIE -->
 
@@ -399,14 +389,12 @@ Po zakończeniu ankiety wróć na tę stronę.
 <br><br>
 
 Przygotowanie indywidualnego wyniku
-zajmuje zazwyczaj około
-<strong>1–2 minut</strong>.
+zajmuje zazwyczaj około <strong>1–2 minut</strong>.
 
 <br><br>
 
 Strona automatycznie sprawdza dostępność wyniku
-co 5 sekund.
-Nie musisz jej odświeżać.
+co 5 sekund. Nie musisz jej odświeżać.
 
 <br><br>
 
@@ -417,16 +405,11 @@ przez maksymalnie 5 minut.
 
 </div>
 
-<p id="status"
-   class="komunikat"
-   aria-live="polite">
-
+<p id="status" class="komunikat" aria-live="polite">
 Oczekiwanie na przetworzenie odpowiedzi...
-
 </p>
 
 </section>
-
 
 <!-- RAPORT -->
 
@@ -439,7 +422,6 @@ Dziękujemy za udział w badaniu.
 Poniżej znajduje się indywidualne podsumowanie wyników.
 </p>
 
-
 <!-- SOC-29 -->
 
 <article class="skala-karta">
@@ -447,40 +429,32 @@ Poniżej znajduje się indywidualne podsumowanie wyników.
 <h3>SOC-29 – poczucie koherencji</h3>
 
 <p class="wartosc">
-Twój wynik:
-<strong id="soc"></strong> pkt
+Twój wynik: <strong id="soc"></strong> pkt
 </p>
 
-<div class="pasek"
-     role="img"
-     id="socOpisSkali">
-
-<span class="segment niebieski"></span>
-<span class="segment zolty"></span>
-<span class="segment zielony"></span>
-
-<span class="wskaznik"
-      id="socWskaznik"></span>
-
+<div class="pasek" role="img" id="socOpisSkali">
+  <span class="segment niebieski"></span>
+  <span class="segment zolty"></span>
+  <span class="segment zielony"></span>
+  <span class="wskaznik" id="socWskaznik"></span>
 </div>
 
 <div class="podzialka">
-<span>29</span>
-<span>87</span>
-<span>145</span>
-<span>203</span>
+  <span>29</span>
+  <span>87</span>
+  <span>145</span>
+  <span>203</span>
 </div>
 
 <div class="etykiety">
-<span>Niższy</span>
-<span>Umiarkowany</span>
-<span>Wyższy</span>
+  <span>Niższy</span>
+  <span>Umiarkowany</span>
+  <span>Wyższy</span>
 </div>
 
 <p class="opis">
-Poczucie koherencji opisuje sposób,
-w jaki postrzegasz i interpretujesz
-otaczającą rzeczywistość:
+Poczucie koherencji opisuje sposób, w jaki postrzegasz
+i interpretujesz otaczającą rzeczywistość:
 na ile jest ona dla Ciebie zrozumiała,
 możliwa do opanowania oraz warta zaangażowania.
 </p>
@@ -496,7 +470,6 @@ możliwa do opanowania i warta zaangażowania.
 
 </article>
 
-
 <!-- PCQ -->
 
 <article class="skala-karta">
@@ -504,34 +477,27 @@ możliwa do opanowania i warta zaangażowania.
 <h3>PCQ – kapitał psychologiczny</h3>
 
 <p class="wartosc">
-Twój wynik:
-<strong id="pcq"></strong> pkt
+Twój wynik: <strong id="pcq"></strong> pkt
 </p>
 
-<div class="pasek"
-     role="img"
-     id="pcqOpisSkali">
-
-<span class="segment niebieski"></span>
-<span class="segment zolty"></span>
-<span class="segment zielony"></span>
-
-<span class="wskaznik"
-      id="pcqWskaznik"></span>
-
+<div class="pasek" role="img" id="pcqOpisSkali">
+  <span class="segment niebieski"></span>
+  <span class="segment zolty"></span>
+  <span class="segment zielony"></span>
+  <span class="wskaznik" id="pcqWskaznik"></span>
 </div>
 
 <div class="podzialka">
-<span>24</span>
-<span>64</span>
-<span>104</span>
-<span>144</span>
+  <span>24</span>
+  <span>64</span>
+  <span>104</span>
+  <span>144</span>
 </div>
 
 <div class="etykiety">
-<span>Niższy</span>
-<span>Umiarkowany</span>
-<span>Wyższy</span>
+  <span>Niższy</span>
+  <span>Umiarkowany</span>
+  <span>Wyższy</span>
 </div>
 
 <p class="opis">
@@ -553,7 +519,6 @@ i pozytywnym nastawieniem do przyszłości.
 
 </article>
 
-
 <!-- OLBI -->
 
 <article class="skala-karta">
@@ -561,34 +526,27 @@ i pozytywnym nastawieniem do przyszłości.
 <h3>OLBI – wypalenie zawodowe</h3>
 
 <p class="wartosc">
-Twój średni wynik:
-<strong id="olbi"></strong>
+Twój średni wynik: <strong id="olbi"></strong>
 </p>
 
-<div class="pasek"
-     role="img"
-     id="olbiOpisSkali">
-
-<span class="segment zielony"></span>
-<span class="segment zolty"></span>
-<span class="segment czerwony"></span>
-
-<span class="wskaznik"
-      id="olbiWskaznik"></span>
-
+<div class="pasek" role="img" id="olbiOpisSkali">
+  <span class="segment zielony"></span>
+  <span class="segment zolty"></span>
+  <span class="segment czerwony"></span>
+  <span class="wskaznik" id="olbiWskaznik"></span>
 </div>
 
 <div class="podzialka">
-<span>1,00</span>
-<span>2,00</span>
-<span>3,00</span>
-<span>4,00</span>
+  <span>1,00</span>
+  <span>2,00</span>
+  <span>3,00</span>
+  <span>4,00</span>
 </div>
 
 <div class="etykiety">
-<span>Niższe nasilenie</span>
-<span>Umiarkowane</span>
-<span>Wyższe nasilenie</span>
+  <span>Niższe nasilenie</span>
+  <span>Umiarkowane</span>
+  <span>Wyższe nasilenie</span>
 </div>
 
 <p class="opis">
@@ -607,19 +565,14 @@ i utraty zaangażowania.
 
 </article>
 
-
 <!-- INFORMACJA O WYNIKACH -->
 
 <div class="ostrzezenie">
-
 <strong>Ważne:</strong>
-
 Wyniki mają charakter informacyjny i opisowy.
 Nie stanowią diagnozy psychologicznej ani medycznej.
 Przedziały na skalach mają charakter orientacyjny.
-
 </div>
-
 
 <!-- PODZIĘKOWANIE -->
 
@@ -647,34 +600,23 @@ Mgr inż. Przemysław Semeniuk
 
 </div>
 
-
-<!-- PRZYCISK PDF -->
+<!-- ZAPIS PDF -->
 
 <button
   type="button"
   id="przyciskPDF"
   class="przycisk-pdf">
-
-Zapisz wynik do PDF
-
+  Zapisz wynik do PDF
 </button>
 
 <p id="informacjaPDF" class="informacja-pdf">
-
 Po kliknięciu wybierz w oknie drukowania
 opcję „Zapisz jako PDF”.
-
 </p>
 
-
-<!-- LICZNIK -->
-
-<p id="czasWyniku"
-   class="komunikat"
-   aria-live="polite"></p>
+<p id="czasWyniku" class="komunikat" aria-live="polite"></p>
 
 </section>
-
 
 <!-- WYGASŁO -->
 
@@ -683,8 +625,7 @@ opcję „Zapisz jako PDF”.
 <h2>Wynik nie jest już dostępny</h2>
 
 <p class="komunikat">
-Upłynął okres dostępności
-indywidualnego wyniku badania.
+Upłynął okres dostępności indywidualnego wyniku badania.
 </p>
 
 <p class="komunikat">
@@ -695,11 +636,9 @@ Wynik nie może zostać ponownie wyświetlony.
 
 </main>
 
-
 <script>
 
 const STORAGE_KEY = "identyfikatorBadania";
-
 const DISPLAY_KEY = "czasPierwszegoWyswietlenia";
 
 const FORM_ID =
@@ -711,54 +650,35 @@ const QUESTION_ID =
 const CZAS_DOSTEPNOSCI = 5 * 60 * 1000;
 
 let timer = null;
-
 let timerWygasania = null;
-
 let trwaSprawdzanie = false;
-
 let terminWygasniecia = null;
 
-
 function pokazSekcje(id) {
-
   for (const sekcja of [
     "start",
     "oczekiwanie",
     "raport",
     "wygaslo"
   ]) {
-
     document.getElementById(sekcja).hidden =
       sekcja !== id;
-
   }
-
 }
-
 
 function zatrzymajSprawdzanie() {
-
   if (timer !== null) {
-
     clearInterval(timer);
-
     timer = null;
-
   }
-
 }
 
-
 function wygasWynik() {
-
   zatrzymajSprawdzanie();
 
   if (timerWygasania !== null) {
-
     clearInterval(timerWygasania);
-
     timerWygasania = null;
-
   }
 
   terminWygasniecia = null;
@@ -769,56 +689,34 @@ function wygasWynik() {
     "olbi",
     "czasWyniku"
   ]) {
-
     document.getElementById(id).textContent = "";
-
   }
 
   pokazSekcje("wygaslo");
-
 }
 
-
 function kontrolujWygasanie() {
-
   if (terminWygasniecia === null) return;
 
   const pozostalo =
     terminWygasniecia - Date.now();
 
   if (pozostalo <= 0) {
-
     wygasWynik();
-
     return;
-
   }
 
-  const sekundy =
-    Math.ceil(pozostalo / 1000);
-
-  const minuty =
-    Math.floor(sekundy / 60);
-
-  const resztaSekund =
-    sekundy % 60;
+  const sekundy = Math.ceil(pozostalo / 1000);
+  const minuty = Math.floor(sekundy / 60);
+  const resztaSekund = sekundy % 60;
 
   document.getElementById("czasWyniku").textContent =
     "Pozostały czas dostępności: " +
     minuty + ":" +
     String(resztaSekund).padStart(2, "0");
-
 }
 
-
-function ustawSkale(
-  id,
-  wartosc,
-  min,
-  max,
-  etykieta
-) {
-
+function ustawSkale(id, wartosc, min, max, etykieta) {
   const procent =
     ((wartosc - min) / (max - min)) * 100;
 
@@ -834,31 +732,24 @@ function ustawSkale(
     String(wartosc).replace(".", ",") +
     ", zakres od " + min + " do " + max
   );
-
 }
 
-
 function rozpocznijBadanie() {
-
-  const identyfikator =
-    crypto.randomUUID();
+  const identyfikator = crypto.randomUUID();
 
   sessionStorage.setItem(
     STORAGE_KEY,
     identyfikator
   );
 
-  sessionStorage.removeItem(
-    DISPLAY_KEY
-  );
+  sessionStorage.removeItem(DISPLAY_KEY);
 
   const formularz =
     "https://forms.cloud.microsoft/Pages/ResponsePage.aspx";
 
-  const parametry =
-    new URLSearchParams({
-      id: FORM_ID
-    });
+  const parametry = new URLSearchParams({
+    id: FORM_ID
+  });
 
   parametry.set(
     QUESTION_ID,
@@ -868,43 +759,32 @@ function rozpocznijBadanie() {
   const adres =
     formularz + "?" + parametry.toString();
 
-  const nowaKarta =
-    window.open(
-      adres,
-      "_blank"
-    );
+  const nowaKarta = window.open(
+    adres,
+    "_blank"
+  );
 
   pokazSekcje("oczekiwanie");
 
   if (!nowaKarta) {
-
     document.getElementById("status").textContent =
       "Przeglądarka zablokowała otwarcie ankiety. " +
       "Zezwól na otwieranie nowych kart.";
-
   }
 
   rozpocznijSprawdzanie();
-
 }
 
-
 async function sprawdzWynik() {
-
   if (trwaSprawdzanie) return;
 
   const identyfikator =
-    sessionStorage.getItem(
-      STORAGE_KEY
-    );
+    sessionStorage.getItem(STORAGE_KEY);
 
   if (!identyfikator) {
-
     document.getElementById("status").textContent =
       "Nie znaleziono identyfikatora sesji.";
-
     return;
-
   }
 
   trwaSprawdzanie = true;
@@ -912,209 +792,125 @@ async function sprawdzWynik() {
   const adres =
     "./wyniki/" +
     encodeURIComponent(identyfikator) +
-    ".json?t=" +
-    Date.now();
+    ".json?t=" + Date.now();
 
   try {
-
-    const odpowiedz =
-      await fetch(adres, {
-        cache: "no-store"
-      });
+    const odpowiedz = await fetch(adres, {
+      cache: "no-store"
+    });
 
     if (odpowiedz.status === 404) {
-
       document.getElementById("status").textContent =
         "Wynik nie jest jeszcze gotowy. " +
         "Sprawdzamy ponownie automatycznie...";
-
       return;
-
     }
 
     if (!odpowiedz.ok) {
-
-      throw new Error(
-        "Błąd pobierania"
-      );
-
+      throw new Error("Błąd pobierania");
     }
 
-    const wynik =
-      await odpowiedz.json();
+    const wynik = await odpowiedz.json();
 
-    const soc =
-      Number(wynik.soc);
-
-    const pcq =
-      Number(wynik.pcq);
-
-    const olbi =
-      Number(wynik.olbi);
+    const soc = Number(wynik.soc);
+    const pcq = Number(wynik.pcq);
+    const olbi = Number(wynik.olbi);
 
     if (
       !Number.isInteger(soc) ||
       !Number.isInteger(pcq) ||
       !Number.isFinite(olbi) ||
-      soc < 29 ||
-      soc > 203 ||
-      pcq < 24 ||
-      pcq > 144 ||
-      olbi < 1 ||
-      olbi > 4
+      soc < 29 || soc > 203 ||
+      pcq < 24 || pcq > 144 ||
+      olbi < 1 || olbi > 4
     ) {
-
-      throw new Error(
-        "Nieprawidłowy wynik"
-      );
-
+      throw new Error("Nieprawidłowy wynik");
     }
 
-    const terminGitHub =
-      Date.parse(
-        wynik.expiresAt
-      );
+    const terminGitHub = Date.parse(
+      wynik.expiresAt
+    );
 
     if (
       !Number.isFinite(terminGitHub) ||
       Date.now() >= terminGitHub
     ) {
-
       wygasWynik();
-
       return;
-
     }
 
-    let czasPierwszegoWyswietlenia =
-      Number(
-        sessionStorage.getItem(
-          DISPLAY_KEY
-        )
-      );
+    let czasPierwszegoWyswietlenia = Number(
+      sessionStorage.getItem(DISPLAY_KEY)
+    );
 
     if (!czasPierwszegoWyswietlenia) {
-
-      czasPierwszegoWyswietlenia =
-        Date.now();
+      czasPierwszegoWyswietlenia = Date.now();
 
       sessionStorage.setItem(
         DISPLAY_KEY,
-        String(
-          czasPierwszegoWyswietlenia
-        )
+        String(czasPierwszegoWyswietlenia)
       );
-
     }
 
-    terminWygasniecia =
-      Math.min(
-        czasPierwszegoWyswietlenia +
-        CZAS_DOSTEPNOSCI,
-        terminGitHub
-      );
+    terminWygasniecia = Math.min(
+      czasPierwszegoWyswietlenia +
+      CZAS_DOSTEPNOSCI,
+      terminGitHub
+    );
 
-    if (
-      Date.now() >= terminWygasniecia
-    ) {
-
+    if (Date.now() >= terminWygasniecia) {
       wygasWynik();
-
       return;
-
     }
 
-    document.getElementById("soc").textContent =
-      soc;
-
-    document.getElementById("pcq").textContent =
-      pcq;
+    document.getElementById("soc").textContent = soc;
+    document.getElementById("pcq").textContent = pcq;
 
     document.getElementById("olbi").textContent =
       olbi.toFixed(2).replace(".", ",");
 
-    ustawSkale(
-      "soc",
-      soc,
-      29,
-      203,
-      "SOC-29"
-    );
-
-    ustawSkale(
-      "pcq",
-      pcq,
-      24,
-      144,
-      "PCQ"
-    );
-
-    ustawSkale(
-      "olbi",
-      olbi,
-      1,
-      4,
-      "OLBI"
-    );
+    ustawSkale("soc", soc, 29, 203, "SOC-29");
+    ustawSkale("pcq", pcq, 24, 144, "PCQ");
+    ustawSkale("olbi", olbi, 1, 4, "OLBI");
 
     pokazSekcje("raport");
-
     zatrzymajSprawdzanie();
-
     kontrolujWygasanie();
 
     if (timerWygasania !== null) {
-
-      clearInterval(
-        timerWygasania
-      );
-
+      clearInterval(timerWygasania);
     }
 
-    timerWygasania =
-      setInterval(
-        kontrolujWygasanie,
-        1000
-      );
+    timerWygasania = setInterval(
+      kontrolujWygasanie,
+      1000
+    );
 
   } catch (blad) {
-
     document.getElementById("status").textContent =
       "Nie udało się pobrać wyniku. " +
       "Spróbujemy ponownie automatycznie.";
-
   } finally {
-
     trwaSprawdzanie = false;
-
   }
-
 }
 
-
 function rozpocznijSprawdzanie() {
-
   sprawdzWynik();
 
   if (timer !== null) {
-
     clearInterval(timer);
-
   }
 
-  timer =
-    setInterval(
-      sprawdzWynik,
-      5000
-    );
-
+  timer = setInterval(
+    sprawdzWynik,
+    5000
+  );
 }
-
 
 /* ZAPIS DO PDF */
 
 function zapiszPDF() {
-
   kontrolujWygasanie();
 
   if (
@@ -1122,17 +918,13 @@ function zapiszPDF() {
     Date.now() >= terminWygasniecia ||
     document.getElementById("raport").hidden
   ) {
-
     return;
-
   }
 
   window.print();
-
 }
 
-
-/* PRZYCISKI */
+/* OBSŁUGA PRZYCISKÓW */
 
 document.getElementById(
   "startButton"
@@ -1148,34 +940,21 @@ document.getElementById(
   zapiszPDF
 );
 
-
 /* PRZYWRACANIE SESJI */
 
-if (
-  sessionStorage.getItem(
-    STORAGE_KEY
-  )
-) {
-
+if (sessionStorage.getItem(STORAGE_KEY)) {
   pokazSekcje("oczekiwanie");
-
   rozpocznijSprawdzanie();
-
 }
-
 
 /* KONTROLA CZASU */
 
 document.addEventListener(
   "visibilitychange",
   () => {
-
     if (!document.hidden) {
-
       kontrolujWygasanie();
-
     }
-
   }
 );
 
